@@ -24,7 +24,7 @@ export function Contact() {
   github: "https://github.com/chityalasriram7522",
   linkedin: "https://www.linkedin.com/in/chityala-sriram-a4960030b/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BTVxzuQldRS2bRTm5dzPM2g%3D%3D",
   gmail: "mailto:sriramchityala7522@gmail.com",
-  twitter: "https://x.com/chityalaram22",
+  twitter: "https://x.com/Chityalaram22",
 };
 
   return (
