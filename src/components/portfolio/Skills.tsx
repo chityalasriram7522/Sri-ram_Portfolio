@@ -1,5 +1,5 @@
-import { useRef, useState } from "react";
-import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 import {
   FaReact,
   FaNodeJs,
@@ -305,93 +305,171 @@ function HangingSkillCard({
 
 export function Skills() {
   const { isLight } = useTheme();
-  const trackRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const desktopTrackRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const [maxShift, setMaxShift] = useState(0);
+
+  useEffect(() => {
+    const updateShift = () => {
+      if (!viewportRef.current || !desktopTrackRef.current) return;
+      const overflow = desktopTrackRef.current.scrollWidth - viewportRef.current.clientWidth;
+      setMaxShift(Math.max(0, overflow));
+    };
+
+    updateShift();
+    const observer = new ResizeObserver(updateShift);
+    if (viewportRef.current) observer.observe(viewportRef.current);
+    if (desktopTrackRef.current) observer.observe(desktopTrackRef.current);
+    window.addEventListener("resize", updateShift);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateShift);
+    };
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end end"],
+  });
+
+  const rawX = useTransform(scrollYProgress, [0, 1], [0, -maxShift]);
+  const smoothX = useSpring(rawX, { stiffness: 160, damping: 26, mass: 0.35 });
 
   const scrollTrack = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
+    if (window.innerWidth < 768) {
+      mobileTrackRef.current?.scrollBy({ left: dir * 280, behavior: "smooth" });
+      return;
+    }
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    const sectionTop = window.scrollY + rect.top;
+    const scrollable = Math.max(1, sectionRef.current.offsetHeight - window.innerHeight);
+    const step = scrollable / 4;
+    const targetY = Math.min(
+      sectionTop + scrollable,
+      Math.max(sectionTop, window.scrollY + dir * step),
+    );
+    window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
   return (
     <section
+      ref={sectionRef}
       id="skills"
-      className={
+      className={`relative md:h-[280vh] ${
         isLight
-          ? "halftone-cream relative overflow-hidden border-b-2 border-[#111113] bg-[#111113] px-4 py-24 text-[#F3E7CE]"
-          : "relative overflow-hidden px-4 py-24"
-      }
+          ? "halftone-cream border-b-2 border-[#111113] bg-[#111113] text-[#F3E7CE]"
+          : ""
+      }`}
     >
-      {!isLight && (
-        <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-secondary/15 blur-[160px]" />
-      )}
+      <div className="px-4 py-24 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden md:pt-20 md:pb-8">
+        {!isLight && (
+          <div className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-secondary/15 blur-[160px]" />
+        )}
 
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionTitle index="02 / Skills" outline="Skills" highlight="& Tools" dark={isLight} />
+        <div className="mx-auto w-full max-w-7xl">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <SectionTitle index="02 / Skills" outline="Skills" highlight="& Tools" dark={isLight} />
 
-          <div className="flex items-center gap-3">
-            <span
-              className={`hidden text-[11px] font-bold uppercase tracking-[0.2em] sm:inline ${
-                isLight ? "text-[#F3E7CE]/75" : "text-muted-foreground"
-              }`}
-            >
-              Hover to shimmer · Click to flip
-            </span>
-            <button
-              type="button"
-              onClick={() => scrollTrack(-1)}
-              aria-label="Scroll skills left"
-              className={
-                isLight
-                  ? "rounded-md border-2 border-[#F3E7CE] bg-[#B11E23] p-2.5 text-[#F3E7CE] shadow-[3px_3px_0_#133C68] transition-colors hover:bg-[#F3E7CE] hover:text-[#111113]"
-                  : "glass rounded-full p-2.5 text-foreground transition-colors hover:bg-white/10"
-              }
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollTrack(1)}
-              aria-label="Scroll skills right"
-              className={
-                isLight
-                  ? "rounded-md border-2 border-[#F3E7CE] bg-[#B11E23] p-2.5 text-[#F3E7CE] shadow-[3px_3px_0_#133C68] transition-colors hover:bg-[#F3E7CE] hover:text-[#111113]"
-                  : "glass rounded-full p-2.5 text-foreground transition-colors hover:bg-white/10"
-              }
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-3">
+              <span
+                className={`hidden text-[11px] font-bold uppercase tracking-[0.2em] sm:inline ${
+                  isLight ? "text-[#F3E7CE]/75" : "text-muted-foreground"
+                }`}
+              >
+                Scroll to glide · Click card to flip
+              </span>
+              <button
+                type="button"
+                onClick={() => scrollTrack(-1)}
+                aria-label="Scroll skills left"
+                className={
+                  isLight
+                    ? "rounded-md border-2 border-[#F3E7CE] bg-[#B11E23] p-2.5 text-[#F3E7CE] shadow-[3px_3px_0_#133C68] transition-colors hover:bg-[#F3E7CE] hover:text-[#111113]"
+                    : "glass rounded-full p-2.5 text-foreground transition-colors hover:bg-white/10"
+                }
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrack(1)}
+                aria-label="Scroll skills right"
+                className={
+                  isLight
+                    ? "rounded-md border-2 border-[#F3E7CE] bg-[#B11E23] p-2.5 text-[#F3E7CE] shadow-[3px_3px_0_#133C68] transition-colors hover:bg-[#F3E7CE] hover:text-[#111113]"
+                    : "glass rounded-full p-2.5 text-foreground transition-colors hover:bg-white/10"
+                }
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Hanging clothesline / web-line track */}
-        <div className="relative mt-12">
-          {/* Continuous curved hanging line across the top */}
-          <svg
-            viewBox="0 0 1200 40"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute inset-x-0 top-1 z-10 h-10 w-full"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,12 Q300,32 600,14 T1200,14"
-              fill="none"
-              stroke={isLight ? "rgba(243,231,206,0.55)" : "rgba(255,255,255,0.28)"}
-              strokeWidth="2"
-            />
-          </svg>
+          {/* Desktop: Vertical-scroll-driven horizontal clothesline up to the last skill */}
+          <div ref={viewportRef} className="relative mt-10 hidden overflow-hidden pb-6 md:block">
+            <motion.div
+              ref={desktopTrackRef}
+              style={{ x: smoothX }}
+              className="will-change-transform relative inline-flex gap-6 pr-8 pt-1"
+            >
+              <svg
+                viewBox="0 0 1200 40"
+                preserveAspectRatio="none"
+                className="pointer-events-none absolute inset-x-0 top-1 z-10 h-10 w-full"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0,12 Q300,32 600,14 T1200,14"
+                  fill="none"
+                  stroke={isLight ? "rgba(243,231,206,0.55)" : "rgba(255,255,255,0.28)"}
+                  strokeWidth="2"
+                />
+              </svg>
 
-          <div
-            ref={trackRef}
-            className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-8 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {skills.map((skill, i) => (
-              <HangingSkillCard
-                key={skill.name}
-                skill={skill}
-                index={i}
-                isLight={isLight}
+              {skills.map((skill, i) => (
+                <HangingSkillCard
+                  key={skill.name}
+                  skill={skill}
+                  index={i}
+                  isLight={isLight}
+                />
+              ))}
+            </motion.div>
+          </div>
+
+          {/* Mobile: Horizontal swipe track */}
+          <div className="relative mt-10 md:hidden">
+            <svg
+              viewBox="0 0 1200 40"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute inset-x-0 top-1 z-10 h-10 w-full"
+              aria-hidden="true"
+            >
+              <path
+                d="M0,12 Q300,32 600,14 T1200,14"
+                fill="none"
+                stroke={isLight ? "rgba(243,231,206,0.55)" : "rgba(255,255,255,0.28)"}
+                strokeWidth="2"
               />
-            ))}
+            </svg>
+
+            <div
+              ref={mobileTrackRef}
+              className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-8 pt-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {skills.map((skill, i) => (
+                <HangingSkillCard
+                  key={skill.name}
+                  skill={skill}
+                  index={i}
+                  isLight={isLight}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
