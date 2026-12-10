@@ -9,7 +9,9 @@ import movexa1 from "@/assets/movexa-1.jpg";
 import movexa2 from "@/assets/movexa-2.jpg";
 import movexa3 from "@/assets/movexa-3.jpg";
 import hospitalImg from "@/assets/Screenshot 2026-04-30 110228.png";
-import gitaImg from "@/assets/Screenshot 2026-06-20 130409.png";
+import gita1 from "@/assets/gita-1.jpg";
+import gita2 from "@/assets/gita-2.jpg";
+import gita3 from "@/assets/gita-3.jpg";
 
 type Project = {
   title: string;
@@ -48,7 +50,8 @@ const projects: Project[] = [
     description:
       "A multimedia Progressive Web App delivering the 18 chapters of the Bhagavad Gita in English and Telugu with 3D visuals, devotional audio, and a Gemini AI assistant with voice narration.",
     tags: ["PWA", "Google Gemini", "Node.js", "Voice Narration"],
-    image: gitaImg,
+    image: gita1,
+    gallery: [gita1, gita2, gita3],
     link: "https://chityalasriram7522.github.io/Gita-AI/",
   },
   {
