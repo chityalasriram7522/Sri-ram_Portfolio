@@ -8,7 +8,9 @@ import studentos3 from "@/assets/studentos-3.jpg";
 import movexa1 from "@/assets/movexa-1.jpg";
 import movexa2 from "@/assets/movexa-2.jpg";
 import movexa3 from "@/assets/movexa-3.jpg";
-import hospitalImg from "@/assets/Screenshot 2026-04-30 110228.png";
+import hospital1 from "@/assets/hospital-1.png";
+import hospital2 from "@/assets/hospital-2.jpg";
+import hospital3 from "@/assets/hospital-3.jpg";
 import gita1 from "@/assets/gita-1.jpg";
 import gita2 from "@/assets/gita-2.jpg";
 import gita3 from "@/assets/gita-3.jpg";
@@ -69,7 +71,8 @@ const projects: Project[] = [
     description:
       "A voice-enabled assistant that streamlines hospital workflows using speech recognition and synthesis for hands-free interaction.",
     tags: ["React", "Web Speech API", "Speech Synthesis"],
-    image: hospitalImg,
+    image: hospital1,
+    gallery: [hospital1, hospital2, hospital3],
     link: "https://chityalasriram7522.github.io/Hospital-Management-Assistant-Using-React/",
   },
 ];
