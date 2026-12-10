@@ -107,19 +107,18 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           <p className="truncate text-xs text-muted-foreground sm:text-sm">{project.subtitle}</p>
         </div>
         <a
-  href={project.link}
-  target="_blank"
-  rel="noopener noreferrer"
-  onClick={(e) => e.stopPropagation()}
-  className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
-    open
-      ? "border-foreground bg-foreground/5 text-foreground"
-      : "border-white/25 text-muted-foreground group-hover:border-foreground group-hover:text-foreground"
-  } inline-flex`}
->
-  Live <span className="hidden sm:inline">Project</span>
-  <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-</a>
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${open
+            ? "border-foreground bg-foreground/5 text-foreground"
+            : "border-white/25 text-muted-foreground group-hover:border-foreground group-hover:text-foreground"
+            } inline-flex`}
+        >
+          Live <span className="hidden sm:inline">Project</span>
+          <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+        </a>
       </button>
 
       <AnimatePresence initial={false}>
@@ -157,8 +156,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                     aria-hidden
                     loading="lazy"
                     className="hidden h-full w-full rounded-2xl object-cover sm:block"
-                    style={project.gallery ? undefined : { objectPosition: "left" }}
-                  />
+                    style={project.gallery ? undefined : { objectPosition: "left" }} />
                 </div>
               </div>
               <div className="px-2 pt-5 sm:px-3">
