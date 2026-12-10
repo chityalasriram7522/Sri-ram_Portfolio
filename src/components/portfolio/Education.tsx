@@ -21,7 +21,9 @@ const education = [
   },
 ];
 
-const certifications: { issuer: string; title: string; icon: LucideIcon }[] = [
+type Certification = { issuer: string; title: string; icon: LucideIcon };
+
+const certifications: Certification[] = [
   { issuer: "DSA", title: "Java Deep Dive", icon: Code2 },
   { issuer: "Cloud", title: "Python for AWS", icon: Cloud },
   { issuer: "Agentic AI", title: "Oracle Agentic AI", icon: Bot },
@@ -32,6 +34,34 @@ const certifications: { issuer: string; title: string; icon: LucideIcon }[] = [
   { issuer: "NVIDIA", title: "AI For All: From Basics to GenAI Practice", icon: Cpu },
 ];
 
+const midIndex = Math.ceil(certifications.length / 2);
+const leftCertifications = certifications.slice(0, midIndex);
+const rightCertifications = certifications.slice(midIndex);
+
+function CertificationCard({ cert, index }: { cert: Certification; index: number }) {
+  const Icon = cert.icon;
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.06 }}
+      whileHover={{ y: -4 }}
+      className="glass flex items-center gap-4 rounded-2xl p-4 transition-shadow hover:glow"
+    >
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <Icon className="h-5 w-5" />
+      </span>
+      <div className="min-w-0">
+        <span className="block text-xs font-medium uppercase tracking-wider text-primary">
+          {cert.issuer}
+        </span>
+        <span className="font-medium">{cert.title}</span>
+      </div>
+    </motion.div>
+  );
+}
+
 export function Education() {
   return (
     <section id="education" className="relative px-4 py-24">
@@ -39,9 +69,9 @@ export function Education() {
         <SectionTitle index="04 / Education" outline="Education" highlight="& Certs" />
 
 
-        <div className="mt-12 grid gap-16 lg:grid-cols-2">
+        <div className="mt-12 grid gap-12 lg:grid-cols-12">
           {/* Timeline */}
-          <div>
+          <div className="lg:col-span-4">
             <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
               Education <span className="text-gradient">Timeline</span>
             </h2>
@@ -72,35 +102,25 @@ export function Education() {
           </div>
 
           {/* Certifications */}
-          <div>
+          <div className="lg:col-span-8">
             <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
               Certifications
             </h2>
-            <div className="grid gap-3">
-              {certifications.map((cert, i) => {
-                const Icon = cert.icon;
-                return (
-                  <motion.div
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="grid gap-3 content-start">
+                {leftCertifications.map((cert, i) => (
+                  <CertificationCard key={`${cert.issuer}-${cert.title}`} cert={cert} index={i} />
+                ))}
+              </div>
+              <div className="grid gap-3 content-start">
+                {rightCertifications.map((cert, i) => (
+                  <CertificationCard
                     key={`${cert.issuer}-${cert.title}`}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.06 }}
-                    whileHover={{ y: -4 }}
-                    className="glass flex items-center gap-4 rounded-2xl p-4 transition-shadow hover:glow"
-                  >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block text-xs font-medium uppercase tracking-wider text-primary">
-                        {cert.issuer}
-                      </span>
-                      <span className="font-medium">{cert.title}</span>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    cert={cert}
+                    index={i + midIndex}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         </div>
