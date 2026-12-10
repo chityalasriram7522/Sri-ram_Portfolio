@@ -1,3 +1,5 @@
+import { motion, useScroll, useTransform } from "motion/react";
+
 function RadialWebSvg({ className }: { className: string }) {
   const spokes = Array.from({ length: 14 }, (_, i) => {
     const angle = (i * (360 / 14) * Math.PI) / 180;
@@ -36,11 +38,26 @@ function RadialWebSvg({ className }: { className: string }) {
 }
 
 export function SpiderBackdrop() {
+  const { scrollYProgress } = useScroll();
+  const rotateClockwise = useTransform(scrollYProgress, [0, 1], [0, 36]);
+  const rotateCounter = useTransform(scrollYProgress, [0, 1], [0, -36]);
+  const shiftY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+
   return (
     <div className="crosshatch-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      {/* Subtle inked web corners like screen-printed comic poster */}
-      <RadialWebSvg className="web-animate absolute -right-28 -top-28 h-[480px] w-[480px]" />
-      <RadialWebSvg className="web-animate absolute -bottom-32 -left-32 h-[440px] w-[440px]" />
+      {/* Scroll-linked inked web corners */}
+      <motion.div
+        style={{ rotate: rotateClockwise, y: shiftY }}
+        className="absolute -right-28 -top-28 h-[480px] w-[480px]"
+      >
+        <RadialWebSvg className="web-animate h-full w-full" />
+      </motion.div>
+      <motion.div
+        style={{ rotate: rotateCounter, y: shiftY }}
+        className="absolute -bottom-32 -left-32 h-[440px] w-[440px]"
+      >
+        <RadialWebSvg className="web-animate h-full w-full" />
+      </motion.div>
     </div>
   );
 }
