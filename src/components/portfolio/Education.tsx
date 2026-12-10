@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence, useScroll } from "motion/react";
 import {
   GraduationCap,
   Code2,
@@ -12,6 +12,7 @@ import {
   X,
   ChevronUp,
   ChevronDown,
+  RotateCw,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
@@ -30,6 +31,7 @@ type Certification = {
   issuer: string;
   title: string;
   detail: string;
+  skills: string[];
   icon: LucideIcon;
   darkCard: string;
   lightCard: string;
@@ -40,6 +42,7 @@ const certifications: Certification[] = [
     issuer: "DSA",
     title: "Java Deep Dive",
     detail: "Data structures, algorithmic problem solving, and object-oriented mastery in Java.",
+    skills: ["Java", "Algorithms", "Data Structures"],
     icon: Code2,
     darkCard: "bg-gradient-to-br from-[#22c55e] to-[#15803d] text-white",
     lightCard: "bg-[#F3E7CE] text-[#111113]",
@@ -48,6 +51,7 @@ const certifications: Certification[] = [
     issuer: "Cloud",
     title: "Python for AWS",
     detail: "Cloud automation, boto3 scripting, and scalable serverless workflows on AWS.",
+    skills: ["AWS", "Python", "Cloud Automation"],
     icon: Cloud,
     darkCard: "bg-gradient-to-br from-[#06b6d4] to-[#0e7490] text-white",
     lightCard: "bg-[#133C68] text-[#F5EFE2]",
@@ -56,6 +60,7 @@ const certifications: Certification[] = [
     issuer: "Agentic AI",
     title: "Oracle Agentic AI",
     detail: "Multi-step reasoning agents, tool orchestration, and enterprise AI workflows.",
+    skills: ["AI Agents", "Tool Calling", "Orchestration"],
     icon: Bot,
     darkCard: "bg-gradient-to-br from-[#1677ff] to-[#1d4ed8] text-white",
     lightCard: "bg-[#B11E23] text-[#F5EFE2]",
@@ -64,6 +69,7 @@ const certifications: Certification[] = [
     issuer: "Deloitte",
     title: "Data Analytics",
     detail: "Data modeling, diagnostic analytics, and business insight visualization.",
+    skills: ["Analytics", "SQL", "Data Modeling"],
     icon: BarChart3,
     darkCard: "bg-gradient-to-br from-[#8b5cf6] to-[#5b21b6] text-white",
     lightCard: "bg-[#F5EFE2] text-[#111113]",
@@ -72,6 +78,7 @@ const certifications: Certification[] = [
     issuer: "TechAugusta",
     title: "Python Certification",
     detail: "Core Python programming, backend scripting, and clean modular architecture.",
+    skills: ["Python", "OOP", "Scripting"],
     icon: Code2,
     darkCard: "bg-gradient-to-br from-[#facc15] to-[#ca8a04] text-[#111113]",
     lightCard: "bg-[#111113] text-[#F3E7CE]",
@@ -80,6 +87,7 @@ const certifications: Certification[] = [
     issuer: "Infosys Springboard",
     title: "Prompt Engineering",
     detail: "Structured prompting, few-shot design, and reliable LLM output patterns.",
+    skills: ["Generative AI", "Prompting", "LLMs"],
     icon: Sparkles,
     darkCard: "bg-gradient-to-br from-[#f97316] to-[#c2410c] text-white",
     lightCard: "bg-[#F3E7CE] text-[#111113]",
@@ -88,6 +96,7 @@ const certifications: Certification[] = [
     issuer: "Infosys Springboard",
     title: "Full Stack Development",
     detail: "End-to-end web engineering across frontend interfaces, APIs, and databases.",
+    skills: ["React", "Node.js", "REST APIs"],
     icon: Layers,
     darkCard: "bg-gradient-to-br from-[#ec4899] to-[#be185d] text-white",
     lightCard: "bg-[#B11E23] text-[#F5EFE2]",
@@ -96,6 +105,7 @@ const certifications: Certification[] = [
     issuer: "NVIDIA",
     title: "AI For All: From Basics to GenAI Practice",
     detail: "Foundational deep learning concepts through practical generative AI applications.",
+    skills: ["Deep Learning", "GenAI", "Neural Nets"],
     icon: Cpu,
     darkCard: "bg-gradient-to-br from-[#ef4444] to-[#991b1b] text-white",
     lightCard: "bg-[#133C68] text-[#F5EFE2]",
@@ -104,32 +114,86 @@ const certifications: Certification[] = [
 
 export function Education() {
   const { isLight } = useTheme();
+  const sectionRef = useRef<HTMLElement>(null);
+  const pointerStartY = useRef<number | null>(null);
+  const lastWheelAt = useRef(0);
+
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [startOffset, setStartOffset] = useState(0);
+  const [isCardFlipped, setIsCardFlipped] = useState(false);
+  const [scrollOffset, setScrollOffset] = useState(0);
+  const [manualOffset, setManualOffset] = useState(0);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 35%", "end 85%"],
+  });
+
+  useEffect(() => {
+    return scrollYProgress.on("change", (latest) => {
+      const next = Math.min(
+        certifications.length - 1,
+        Math.max(0, Math.floor(latest * certifications.length)),
+      );
+      setScrollOffset(next);
+    });
+  }, []);
 
   const total = certifications.length;
+  const startOffset = ((scrollOffset + manualOffset) % total + total) % total;
   const orderedIndices = Array.from({ length: total }, (_, k) => (startOffset + k) % total);
   const dockedIndices =
     selectedIndex === null ? orderedIndices : orderedIndices.filter((idx) => idx !== selectedIndex);
 
-  const shiftStack = (delta: number) =>
-    setStartOffset((prev) => ((prev + delta) % total + total) % total);
+  const shiftStack = (delta: number) => {
+    setManualOffset((prev) => prev + delta);
+  };
+
+  const openCard = (idx: number) => {
+    if (selectedIndex === idx) {
+      setIsCardFlipped((f) => !f);
+      return;
+    }
+    setSelectedIndex(idx);
+    setIsCardFlipped(false);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pointerStartY.current = e.clientY;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (pointerStartY.current === null) return;
+    const dy = e.clientY - pointerStartY.current;
+    pointerStartY.current = null;
+    if (Math.abs(dy) > 28) {
+      shiftStack(dy < 0 ? 1 : -1);
+    }
+  };
+
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const now = Date.now();
+    if (now - lastWheelAt.current < 160) return;
+    if (Math.abs(e.deltaY) < 12) return;
+    lastWheelAt.current = now;
+    shiftStack(e.deltaY > 0 ? 1 : -1);
+  };
 
   const selectedCert = selectedIndex !== null ? certifications[selectedIndex] : null;
 
   return (
     <section
+      ref={sectionRef}
       id="education"
-      className={`relative px-4 py-24 ${
+      className={`relative px-4 py-24 lg:min-h-[165vh] ${
         isLight
           ? "halftone-bg border-b-2 border-[#111113] bg-[#F3E7CE] text-[#111113]"
           : ""
       }`}
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl lg:sticky lg:top-24">
         <SectionTitle index="04 / Education" outline="Education" highlight="& Certs" />
 
-        <div className="mt-12 grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="mt-10 grid items-start gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Left: Education Timeline */}
           <div className="lg:col-span-5">
             <h2
@@ -198,7 +262,7 @@ export function Education() {
             </div>
           </div>
 
-          {/* Right: Doubloon-style Tapered Wallet Stack + Pop-Out Card */}
+          {/* Right: Tapered Wallet Stack + 3D Flipping Card */}
           <div className="lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
               <div>
@@ -214,7 +278,7 @@ export function Education() {
                     isLight ? "font-bold text-[#111113]/75" : "text-muted-foreground"
                   }`}
                 >
-                  Drag stack or tap any card to open
+                  Scroll or tap any card to pop &amp; flip
                 </p>
               </div>
 
@@ -222,7 +286,7 @@ export function Education() {
                 <button
                   type="button"
                   onClick={() => shiftStack(-1)}
-                  aria-label="Rotate cards up"
+                  aria-label="Flip previous card"
                   className={
                     isLight
                       ? "rounded-md border-2 border-[#111113] bg-[#F5EFE2] p-2 text-[#111113] shadow-[3px_3px_0_#111113] transition-colors hover:bg-[#B11E23] hover:text-[#F5EFE2]"
@@ -234,7 +298,7 @@ export function Education() {
                 <button
                   type="button"
                   onClick={() => shiftStack(1)}
-                  aria-label="Rotate cards down"
+                  aria-label="Flip next card"
                   className={
                     isLight
                       ? "rounded-md border-2 border-[#111113] bg-[#F5EFE2] p-2 text-[#111113] shadow-[3px_3px_0_#111113] transition-colors hover:bg-[#B11E23] hover:text-[#F5EFE2]"
@@ -246,73 +310,146 @@ export function Education() {
               </div>
             </div>
 
-            <div className="mx-auto max-w-md">
-              {/* Popped-out active certification card */}
-              <AnimatePresence mode="popLayout">
+            <div className="mx-auto max-w-md" style={{ perspective: 1200 }}>
+              {/* Popped-out 3D flippable certification card */}
+              <AnimatePresence mode="wait">
                 {selectedCert && selectedIndex !== null && (
                   <motion.div
                     key={`selected-${selectedIndex}`}
-                    layoutId={`cert-card-${selectedIndex}`}
-                    initial={{ opacity: 0, y: 26, scale: 0.92 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 20, scale: 0.94 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 26 }}
-                    className={`relative mb-5 overflow-hidden rounded-3xl p-6 shadow-2xl ${
-                      isLight
-                        ? `border-[3px] border-[#111113] shadow-[8px_8px_0_#111113] ${selectedCert.lightCard}`
-                        : `border border-white/20 ${selectedCert.darkCard}`
-                    }`}
+                    initial={{ opacity: 0, rotateX: -75, y: 36, scale: 0.9 }}
+                    animate={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotateX: 65, y: 24, scale: 0.92 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 24 }}
+                    className="mb-5"
+                    style={{ perspective: 1200 }}
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <span className="text-xs font-black uppercase tracking-[0.22em] opacity-85">
-                        {selectedCert.issuer}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedIndex(null)}
-                        aria-label="Close certification card"
-                        className="rounded-full bg-black/20 p-1.5 transition-colors hover:bg-black/35"
+                    <motion.div
+                      onClick={() => setIsCardFlipped((f) => !f)}
+                      animate={{ rotateY: isCardFlipped ? 180 : 0 }}
+                      transition={{ type: "spring", stiffness: 240, damping: 22 }}
+                      style={{ transformStyle: "preserve-3d" }}
+                      className="relative min-h-[190px] w-full cursor-pointer"
+                    >
+                      {/* Card Front */}
+                      <div
+                        style={{ backfaceVisibility: "hidden" }}
+                        className={`relative w-full overflow-hidden rounded-3xl p-6 shadow-2xl ${
+                          isLight
+                            ? `border-[3px] border-[#111113] shadow-[8px_8px_0_#111113] ${selectedCert.lightCard}`
+                            : `border border-white/25 ${selectedCert.darkCard}`
+                        }`}
                       >
-                        <X className="h-4 w-4" />
-                      </button>
-                    </div>
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-xs font-black uppercase tracking-[0.22em] opacity-85">
+                            {selectedCert.issuer}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-black/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider">
+                              <RotateCw className="h-3 w-3" />
+                              Flip
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setSelectedIndex(null);
+                                setIsCardFlipped(false);
+                              }}
+                              aria-label="Close certification card"
+                              className="rounded-full bg-black/20 p-1.5 transition-colors hover:bg-black/35"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                          </div>
+                        </div>
 
-                    <div className="mt-4 flex items-center gap-4">
-                      <span className="font-black-display text-5xl leading-none">
-                        {String(selectedIndex + 1).padStart(2, "0")}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-xl font-black leading-snug">
-                          {selectedCert.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs font-medium leading-relaxed opacity-90">
-                          {selectedCert.detail}
-                        </p>
+                        <div className="mt-4 flex items-center gap-4">
+                          <span className="font-black-display text-5xl leading-none">
+                            {String(selectedIndex + 1).padStart(2, "0")}
+                          </span>
+                          <div>
+                            <h3 className="font-display text-xl font-black leading-snug">
+                              {selectedCert.title}
+                            </h3>
+                            <p className="mt-1.5 text-xs font-medium leading-relaxed opacity-90">
+                              {selectedCert.detail}
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+
+                      {/* Card Back */}
+                      <div
+                        style={{
+                          backfaceVisibility: "hidden",
+                          transform: "rotateY(180deg)",
+                        }}
+                        className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-2xl ${
+                          isLight
+                            ? "border-[3px] border-[#111113] bg-[#111113] text-[#F3E7CE] shadow-[8px_8px_0_#B11E23]"
+                            : "border border-white/25 bg-[#121218] text-white"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-[11px] font-black uppercase tracking-[0.22em] opacity-80">
+                            CREDENTIAL #{String(selectedIndex + 1).padStart(2, "0")}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedIndex(null);
+                              setIsCardFlipped(false);
+                            }}
+                            aria-label="Close certification card"
+                            className="rounded-full bg-white/15 p-1.5 transition-colors hover:bg-white/25"
+                          >
+                            <X className="h-4 w-4" />
+                          </button>
+                        </div>
+
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider opacity-70">
+                            Key Focus Areas
+                          </p>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            {selectedCert.skills.map((skill) => (
+                              <span
+                                key={skill}
+                                className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                                  isLight
+                                    ? "border border-[#F3E7CE]/40 bg-[#B11E23] text-[#F3E7CE]"
+                                    : "border border-white/20 bg-white/10 text-white"
+                                }`}
+                              >
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between border-t border-white/15 pt-3 text-[10px] font-bold uppercase tracking-[0.2em] opacity-75">
+                          <span>Chityala Sri Ram</span>
+                          <span>Tap card to flip back</span>
+                        </div>
+                      </div>
+                    </motion.div>
                   </motion.div>
                 )}
               </AnimatePresence>
 
-              {/* Tapered vertical wallet stack (drag to scroll cards, click any card to pop up) */}
-              <motion.div
-                drag="y"
-                dragConstraints={{ top: 0, bottom: 0 }}
-                dragElastic={0.14}
-                onDragEnd={(_, info) => {
-                  if (info.offset.y < -30 || info.velocity.y < -240) {
-                    shiftStack(1);
-                  } else if (info.offset.y > 30 || info.velocity.y > 240) {
-                    shiftStack(-1);
-                  }
-                }}
-                className="flex cursor-grab flex-col items-center pt-2 active:cursor-grabbing"
+              {/* Tapered vertical wallet stack */}
+              <div
+                onPointerDown={handlePointerDown}
+                onPointerUp={handlePointerUp}
+                onWheel={handleWheel}
+                className="flex flex-col items-center pt-2 select-none"
+                style={{ perspective: 1000 }}
               >
                 {dockedIndices.map((idx, pos) => {
                   const cert = certifications[idx];
                   const Icon = cert.icon;
                   const count = dockedIndices.length;
-                  // Taper width from top (narrower) to bottom (full width) just like the video
                   const widthScale = 0.78 + (pos / Math.max(1, count - 1)) * 0.22;
                   const isBottomCard = pos === count - 1;
 
@@ -320,17 +457,19 @@ export function Education() {
                     <motion.button
                       key={`dock-${idx}`}
                       layout
-                      layoutId={`cert-card-${idx}`}
                       type="button"
-                      onClick={() => setSelectedIndex(idx)}
-                      whileHover={{ y: -6, scale: 1.02 }}
-                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                      onClick={() => openCard(idx)}
+                      initial={{ rotateX: -22, opacity: 0.7 }}
+                      animate={{ rotateX: 0, opacity: 1 }}
+                      whileHover={{ y: -8, scale: 1.03, rotateX: 8 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 24 }}
                       style={{
                         width: `${Math.round(widthScale * 100)}%`,
                         zIndex: pos + 1,
-                        marginTop: pos === 0 ? 0 : selectedCert ? -22 : -26,
+                        marginTop: pos === 0 ? 0 : selectedCert ? -20 : -24,
+                        transformStyle: "preserve-3d",
                       }}
-                      className={`group relative flex items-center justify-between gap-3 rounded-2xl px-5 text-left shadow-[0_-4px_18px_rgba(0,0,0,0.35)] transition-shadow ${
+                      className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 text-left shadow-[0_-4px_18px_rgba(0,0,0,0.35)] ${
                         isBottomCard ? "py-5" : "pt-3.5 pb-7"
                       } ${
                         isLight
@@ -355,7 +494,7 @@ export function Education() {
                     </motion.button>
                   );
                 })}
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
