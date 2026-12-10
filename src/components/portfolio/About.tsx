@@ -58,36 +58,41 @@ export function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mt-4 font-black-display uppercase leading-[0.85] tracking-tight chrome-text"
+          className="chrome-text-dark mt-4 font-black-display uppercase leading-[0.85] tracking-tight"
           style={{ fontSize: "clamp(2.75rem, 12vw, 8rem)" }}
         >
           About Me
         </motion.h2>
 
-        <motion.p
+        {/* Carved crimson paper-cut showcase card */}
+        <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto mt-10 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg"
+          className="crimson-stage paper-cut relative mx-auto mt-10 overflow-hidden rounded-[36px] border border-white/60 px-6 py-10 text-white sm:px-12 sm:py-12"
         >
-          Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
-          <br />
-          <br />
-          I don&apos;t just learn technology; I enjoy building with it!
-        </motion.p>
+          <p className="relative z-10 mx-auto max-w-2xl text-base font-medium leading-relaxed text-white/95 sm:text-lg">
+            Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
+            <br />
+            <br />
+            <span className="font-bold text-[#dfc082]">
+              I don&apos;t just learn technology; I enjoy building with it!
+            </span>
+          </p>
 
-        <motion.a
-          href="#contact"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="gradient-pill mt-10 inline-flex items-center gap-2 rounded-full px-8 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground"
-        >
-          Contact Me
-          <ArrowRight className="h-4 w-4" />
-        </motion.a>
+          <motion.a
+            href="#contact"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="relative z-10 mt-8 inline-flex items-center gap-2 rounded-full bg-white px-8 py-4 text-xs font-bold uppercase tracking-widest text-[#9e1316] shadow-lg transition-transform hover:-translate-y-0.5"
+          >
+            Contact Me
+            <ArrowRight className="h-4 w-4" />
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

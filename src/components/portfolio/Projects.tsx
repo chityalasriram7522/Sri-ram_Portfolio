@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
+import { PaperWaveTop } from "./PaperWave";
 import project3 from "@/assets/project-3.jpg";
 import studentos1 from "@/assets/studentos-1.jpg";
 import studentos2 from "@/assets/studentos-2.jpg";
@@ -91,30 +92,31 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.02]"
+      className="paper-cut overflow-hidden rounded-[28px] border border-white/70 bg-white text-[#1b1a1d]"
     >
       <button
         onClick={() => setOpen((v) => !v)}
         className="group flex w-full items-center gap-4 px-5 py-6 text-left sm:px-8"
       >
-        <span className="font-black-display text-3xl text-white/20 transition-colors group-hover:text-foreground sm:text-5xl">
+        <span className="font-black-display text-3xl text-[#9e1316]/25 transition-colors group-hover:text-[#b91c1f] sm:text-5xl">
           0{index + 1}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-black-display text-base uppercase tracking-wide sm:text-2xl">
+          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-[#1b1a1d] sm:text-2xl">
             {project.title}
           </h3>
-          <p className="truncate text-xs text-muted-foreground sm:text-sm">{project.subtitle}</p>
+          <p className="truncate text-xs text-[#5e5659] sm:text-sm">{project.subtitle}</p>
         </div>
         <a
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${open
-            ? "border-foreground bg-foreground/5 text-foreground"
-            : "border-white/25 text-muted-foreground group-hover:border-foreground group-hover:text-foreground"
-            } inline-flex`}
+          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
+            open
+              ? "border-[#b91c1f] bg-[#b91c1f] text-white"
+              : "border-[#9e1316]/30 text-[#9e1316] group-hover:border-[#b91c1f] group-hover:bg-[#b91c1f] group-hover:text-white"
+          } inline-flex`}
         >
           Live <span className="hidden sm:inline">Project</span>
           <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -160,14 +162,14 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                 </div>
               </div>
               <div className="px-2 pt-5 sm:px-3">
-                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="max-w-2xl text-sm leading-relaxed text-[#5e5659]">
                   {project.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted-foreground"
+                      className="rounded-full border border-[#9e1316]/15 bg-[#9e1316]/6 px-3 py-1 text-xs font-medium text-[#9e1316]"
                     >
                       {tag}
                     </span>
@@ -184,26 +186,26 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative px-4 py-28">
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-primary/15 blur-[150px]" />
+    <section id="projects" className="crimson-stage relative overflow-hidden px-4 pt-16 pb-36 text-white">
       <div className="mx-auto max-w-6xl">
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="text-center font-black-display uppercase leading-[0.85] tracking-tight chrome-text"
+          className="chrome-text text-center font-black-display uppercase leading-[0.85] tracking-tight"
           style={{ fontSize: "clamp(2.75rem, 12vw, 8rem)" }}
         >
           Projects
         </motion.h2>
 
-        <div className="mt-14 flex flex-col gap-4">
+        <div className="mt-14 flex flex-col gap-5">
           {projects.map((project, i) => (
             <ProjectRow key={project.title} project={project} index={i} />
           ))}
         </div>
       </div>
+      <PaperWaveTop fill="#f7f6f7" accent="#ffffff" className="absolute inset-x-0 bottom-0" />
     </section>
   );
 }

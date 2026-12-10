@@ -30,11 +30,16 @@ export function Navbar() {
     >
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${
-          scrolled ? "glass" : "border border-transparent"
+          scrolled
+            ? "border border-[#c9a66b]/30 bg-[#191819]/92 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)] backdrop-blur-md"
+            : "border border-white/10 bg-[#191819]/75 backdrop-blur-md"
         }`}
       >
-        <a href="#home" className="font-display text-xl font-black tracking-tight">
-          SRI RAM<span className="text-gradient">.</span>
+        <a
+          href="#home"
+          className="rounded-lg bg-gradient-to-b from-[#dfc082] to-[#b08744] px-3.5 py-1.5 font-display text-base font-black tracking-tight text-[#191819] shadow-md"
+        >
+          SRI RAM.
         </a>
 
         <ul className="hidden items-center gap-2 md:flex">
@@ -42,7 +47,7 @@ export function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
+                className="rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white/75 transition-colors hover:text-[#dfc082]"
               >
                 {l.label}
               </a>
@@ -52,7 +57,7 @@ export function Navbar() {
 
         <a
           href="#contact"
-          className="gradient-pill hidden rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-primary-foreground md:inline-block"
+          className="hidden rounded-full bg-gradient-to-r from-[#b91c1f] to-[#d9383a] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all hover:shadow-[0_0_24px_rgba(217,56,58,0.55)] md:inline-block"
         >
           Contact Me
         </a>
@@ -60,7 +65,7 @@ export function Navbar() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-foreground md:hidden"
+          className="rounded-lg p-2 text-white md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -72,14 +77,14 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl p-3 md:hidden"
+            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl border border-[#c9a66b]/25 bg-[#191819]/95 p-3 backdrop-blur-md md:hidden"
           >
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                  className="block rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-widest text-white/80 transition-colors hover:bg-white/10 hover:text-[#dfc082]"
                 >
                   {l.label}
                 </a>
