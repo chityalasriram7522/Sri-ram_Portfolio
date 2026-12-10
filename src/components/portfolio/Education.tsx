@@ -47,16 +47,16 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
       whileHover={{ y: -4 }}
-      className="glass flex items-center gap-4 rounded-2xl p-4 transition-shadow hover:glow"
+      className="glass glow-border flex items-center gap-4 rounded-2xl p-4"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E62429]/15 to-[#1677FF]/15 text-white">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <span className="block text-xs font-medium uppercase tracking-wider text-primary">
+        <span className="block text-xs font-medium uppercase tracking-wider text-[#1677FF]">
           {cert.issuer}
         </span>
-        <span className="font-medium">{cert.title}</span>
+        <span className="font-medium text-white">{cert.title}</span>
       </div>
     </motion.div>
   );

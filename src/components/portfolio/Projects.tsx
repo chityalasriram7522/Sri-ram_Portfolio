@@ -91,30 +91,35 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="overflow-hidden rounded-[28px] border border-white/15 bg-white/[0.02]"
+      className="glass glow-border overflow-hidden rounded-[28px]"
     >
       <button
         onClick={() => setOpen((v) => !v)}
         className="group flex w-full items-center gap-4 px-5 py-6 text-left sm:px-8"
       >
-        <span className="font-black-display text-3xl text-white/20 transition-colors group-hover:text-foreground sm:text-5xl">
+        <span
+          className={`font-black-display text-3xl transition-colors sm:text-5xl ${
+            open ? "text-gradient" : "text-white/20 group-hover:text-white"
+          }`}
+        >
           0{index + 1}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-black-display text-base uppercase tracking-wide sm:text-2xl">
+          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-white sm:text-2xl">
             {project.title}
           </h3>
-          <p className="truncate text-xs text-muted-foreground sm:text-sm">{project.subtitle}</p>
+          <p className="truncate text-xs text-[#A1A1AA] sm:text-sm">{project.subtitle}</p>
         </div>
         <a
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${open
-            ? "border-foreground bg-foreground/5 text-foreground"
-            : "border-white/25 text-muted-foreground group-hover:border-foreground group-hover:text-foreground"
-            } inline-flex`}
+          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
+            open
+              ? "border-[#E62429]/60 bg-gradient-to-r from-[#E62429]/20 to-[#1677FF]/20 text-white"
+              : "border-white/20 text-[#A1A1AA] group-hover:border-[#1677FF]/60 group-hover:text-white"
+          } inline-flex`}
         >
           Live <span className="hidden sm:inline">Project</span>
           <ArrowUpRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -133,41 +138,48 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             <div className="px-3 pb-3 sm:px-5 sm:pb-5">
               {/* gallery */}
               <div className="grid gap-3 sm:grid-cols-3">
-                <img
-                  src={mainImage}
-                  alt={project.title}
-                  loading="lazy"
-                  width={896}
-                  height={640}
-                  className="h-48 w-full rounded-2xl object-cover sm:col-span-2 sm:h-72"
-                />
-                <div className="grid grid-rows-2 gap-3">
+                <div className="overflow-hidden rounded-2xl border border-white/10 sm:col-span-2">
                   <img
-                    src={topRightImage}
-                    alt=""
-                    aria-hidden
+                    src={mainImage}
+                    alt={project.title}
                     loading="lazy"
-                    className="hidden h-full w-full rounded-2xl object-cover sm:block"
-                    style={project.gallery ? undefined : { objectPosition: "right" }}
+                    width={896}
+                    height={640}
+                    className="h-48 w-full object-cover transition-transform duration-500 hover:scale-[1.03] sm:h-72"
                   />
-                  <img
-                    src={bottomRightImage}
-                    alt=""
-                    aria-hidden
-                    loading="lazy"
-                    className="hidden h-full w-full rounded-2xl object-cover sm:block"
-                    style={project.gallery ? undefined : { objectPosition: "left" }} />
+                </div>
+                <div className="grid grid-rows-2 gap-3">
+                  <div className="hidden overflow-hidden rounded-2xl border border-white/10 sm:block">
+                    <img
+                      src={topRightImage}
+                      alt=""
+                      aria-hidden
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+                      style={project.gallery ? undefined : { objectPosition: "right" }}
+                    />
+                  </div>
+                  <div className="hidden overflow-hidden rounded-2xl border border-white/10 sm:block">
+                    <img
+                      src={bottomRightImage}
+                      alt=""
+                      aria-hidden
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+                      style={project.gallery ? undefined : { objectPosition: "left" }}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="px-2 pt-5 sm:px-3">
-                <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                <p className="max-w-2xl text-sm leading-relaxed text-[#A1A1AA]">
                   {project.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-muted-foreground"
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/85"
                     >
                       {tag}
                     </span>
@@ -185,7 +197,8 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 export function Projects() {
   return (
     <section id="projects" className="relative px-4 py-28">
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-primary/15 blur-[150px]" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[420px] w-[420px] rounded-full bg-[#E62429]/12 blur-[160px]" />
+      <div className="pointer-events-none absolute left-0 bottom-1/4 h-[380px] w-[380px] rounded-full bg-[#1677FF]/12 blur-[160px]" />
       <div className="mx-auto max-w-6xl">
         <motion.h2
           initial={{ opacity: 0, y: 24 }}

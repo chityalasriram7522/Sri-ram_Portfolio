@@ -13,12 +13,37 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("#home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const ids = ["home", "about", "skills", "projects", "education", "contact"];
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) {
+          setActive(`#${visible.target.id}`);
+        }
+      },
+      { rootMargin: "-30% 0px -50% 0px", threshold: [0.1, 0.35, 0.6] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -30,24 +55,43 @@ export function Navbar() {
     >
       <nav
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${
-          scrolled ? "glass" : "border border-transparent"
+          scrolled
+            ? "glass shadow-[0_12px_40px_-15px_rgba(230,36,41,0.3)]"
+            : "border border-transparent"
         }`}
       >
-        <a href="#home" className="font-display text-xl font-black tracking-tight">
+        <a
+          href="#home"
+          onClick={() => setActive("#home")}
+          className="font-display text-xl font-black tracking-tight text-white"
+        >
           SRI RAM<span className="text-gradient">.</span>
         </a>
 
-        <ul className="hidden items-center gap-2 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((l) => {
+            const isActive = active === l.href;
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setActive(l.href)}
+                  className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors ${
+                    isActive ? "text-white" : "text-[#A1A1AA] hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-xl border border-[#E62429]/45 bg-gradient-to-r from-[#E62429]/20 to-[#1677FF]/20 shadow-[0_0_20px_-6px_rgba(22,119,255,0.55)]"
+                    />
+                  )}
+                  {l.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <a

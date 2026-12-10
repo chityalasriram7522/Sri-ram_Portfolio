@@ -64,18 +64,22 @@ export function About() {
           About Me
         </motion.h2>
 
-        <motion.p
+        <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="mx-auto mt-10 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg"
+          className="glass glow-border mx-auto mt-10 max-w-3xl rounded-3xl p-7 sm:p-10"
         >
-          Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
-          <br />
-          <br />
-          I don&apos;t just learn technology; I enjoy building with it!
-        </motion.p>
+          <p className="text-base font-medium leading-relaxed text-[#A1A1AA] sm:text-lg">
+            Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
+            <br />
+            <br />
+            <span className="font-semibold text-white">
+              I don&apos;t just learn technology; I enjoy building with it!
+            </span>
+          </p>
+        </motion.div>
 
         <motion.a
           href="#contact"

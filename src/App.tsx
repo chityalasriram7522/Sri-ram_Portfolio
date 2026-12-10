@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/portfolio/Navbar";
+import { SpiderBackdrop } from "@/components/portfolio/SpiderBackdrop";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Skills } from "@/components/portfolio/Skills";
@@ -8,7 +9,8 @@ import { Contact } from "@/components/portfolio/Contact";
 
 export default function App() {
   return (
-    <main className="relative">
+    <main className="relative min-h-screen bg-[#080808] text-white">
+      <SpiderBackdrop />
       <Navbar />
       <Hero />
       <About />

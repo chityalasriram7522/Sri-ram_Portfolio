@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Download } from "lucide-react";
 import portrait from "@/assets/ChatGPT Image Jun 20, 2026, 09_29_50 PM-Photoroom.png";
 import resume from "@/assets/SRIRAM_RESUME_AI.pdf";
+import { NycSkylineOverlay } from "./SpiderBackdrop";
 
 export function Hero() {
   return (
@@ -9,8 +10,10 @@ export function Hero() {
       id="home"
       className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pt-28 pb-10"
     >
-      {/* ambient glow */}
-      <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/15 blur-[160px]" />
+      {/* Dual Red & Electric Blue ambient NYC night lighting */}
+      <div className="pointer-events-none absolute -top-24 left-1/3 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-[#E62429]/18 blur-[160px]" />
+      <div className="pointer-events-none absolute top-1/4 right-1/4 h-[440px] w-[440px] rounded-full bg-[#1677FF]/16 blur-[160px]" />
+      <NycSkylineOverlay />
 
       <div className="relative mx-auto w-full max-w-7xl">
         {/* Big chrome headline */}
@@ -33,7 +36,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.15 }}
             className="pointer-events-none relative z-10"
           >
-            <div className="absolute -inset-8 rounded-full bg-primary/25 blur-3xl" />
+            <div className="absolute -inset-8 rounded-full bg-gradient-to-tr from-[#E62429]/28 via-transparent to-[#1677FF]/28 blur-3xl" />
             
            <img
   src={portrait}
@@ -62,9 +65,9 @@ style={{
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="z-20 mt-2 max-w-xs text-center text-sm font-bold uppercase leading-relaxed tracking-wider text-muted-foreground sm:absolute sm:left-0 sm:top-1/3 sm:text-left"
+            className="z-20 mt-2 max-w-xs text-center text-sm font-bold uppercase leading-relaxed tracking-wider text-[#A1A1AA] sm:absolute sm:left-0 sm:top-1/3 sm:text-left"
           >
-            A frontend developer passionate about crafting bold and modern web projects ✦
+            Full Stack Developer &amp; AI Engineer crafting scalable web &amp; agentic systems ✦
           </motion.p>
 
           {/* CTA bottom-left side-by-side */}
