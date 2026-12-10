@@ -1,5 +1,14 @@
 import { motion } from "motion/react";
-import { GraduationCap, Award, Code2, BarChart3 } from "lucide-react";
+import {
+  GraduationCap,
+  Code2,
+  BarChart3,
+  Cloud,
+  Bot,
+  Sparkles,
+  Layers,
+  Cpu,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SectionTitle } from "./SectionTitle";
 
@@ -12,13 +21,15 @@ const education = [
   },
 ];
 
-const certifications: { title: string; icon: LucideIcon }[] = [
-  { title: "Deloitte Data Analytics", icon: BarChart3 },
-  { title: "Python Certification", icon: Code2 },
-  { title: "C Programming Certification", icon: Award },
-  { title: "Cognizant Technoverse Hackathon", icon: Award },
-  
-
+const certifications: { issuer: string; title: string; icon: LucideIcon }[] = [
+  { issuer: "DSA", title: "Java Deep Dive", icon: Code2 },
+  { issuer: "Cloud", title: "Python for AWS", icon: Cloud },
+  { issuer: "Agentic AI", title: "Oracle Agentic AI", icon: Bot },
+  { issuer: "Deloitte", title: "Data Analytics", icon: BarChart3 },
+  { issuer: "TechAugusta", title: "Python Certification", icon: Code2 },
+  { issuer: "Infosys Springboard", title: "Prompt Engineering", icon: Sparkles },
+  { issuer: "Infosys Springboard", title: "Full Stack Development", icon: Layers },
+  { issuer: "NVIDIA", title: "AI For All: From Basics to GenAI Practice", icon: Cpu },
 ];
 
 export function Education() {
@@ -65,23 +76,28 @@ export function Education() {
             <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
               Certifications
             </h2>
-            <div className="grid gap-4">
+            <div className="grid gap-3">
               {certifications.map((cert, i) => {
                 const Icon = cert.icon;
                 return (
                   <motion.div
-                    key={cert.title}
+                    key={`${cert.issuer}-${cert.title}`}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    transition={{ duration: 0.5, delay: i * 0.06 }}
                     whileHover={{ y: -4 }}
-                    className="glass flex items-center gap-4 rounded-2xl p-5 transition-shadow hover:glow"
+                    className="glass flex items-center gap-4 rounded-2xl p-4 transition-shadow hover:glow"
                   >
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="h-6 w-6" />
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                      <Icon className="h-5 w-5" />
                     </span>
-                    <span className="font-medium">{cert.title}</span>
+                    <div className="min-w-0">
+                      <span className="block text-xs font-medium uppercase tracking-wider text-primary">
+                        {cert.issuer}
+                      </span>
+                      <span className="font-medium">{cert.title}</span>
+                    </div>
                   </motion.div>
                 );
               })}
