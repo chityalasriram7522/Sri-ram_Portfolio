@@ -71,9 +71,10 @@ export function About() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="mx-auto mt-10 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg"
         >
-          Aspiring Software Engineer with hands-on experience building real-world applications that address practical challenges in Hospital Management Assistance,Student Management System.Experienced in developing scalable, user-centric web applications using React.js, JavaScript, Java, and SQL, with a focus on performance and maintainability. Strong problem-solving mindset with the ability to transform ideas into practical, user-focused software solutions. Committed to continuous learning and delivering meaningful impact through technology.
+          Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
           <br />
-          Let's create something amazing together!
+          <br />
+          I don&apos;t just learn technology; I enjoy building with it!
         </motion.p>
 
         <motion.a
