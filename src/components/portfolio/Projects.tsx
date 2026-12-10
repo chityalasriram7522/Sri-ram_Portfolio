@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import project1 from "@/assets/Screenshot 2026-04-30 110228.png";
-import project2 from "@/assets/Screenshot 2026-06-20 130235.png";
-import project3 from "@/assets/Screenshot 2026-06-20 130409.png";
+import project1 from "@/assets/project-1.jpg";
+import project2 from "@/assets/project-2.jpg";
+import project3 from "@/assets/project-3.jpg";
+import hospitalImg from "@/assets/Screenshot 2026-04-30 110228.png";
+import gitaImg from "@/assets/Screenshot 2026-06-20 130409.png";
 
 type Project = {
   title: string;
@@ -16,31 +18,49 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "StudentOS AI",
+    subtitle: "Multi-Agent AI Student Assistant",
+    description:
+      "A full-stack, multi-agent AI learning, coding, and career assistant powered by a LangGraph orchestrator across 6 specialized agents with persistent SQL memory and RAG vector search.",
+    tags: ["LangGraph", "FastAPI", "Google Gemini", "React", "ChromaDB"],
+    image: project1,
+    link: "https://student-os-ai-ai-powered-student-as.vercel.app",
+  },
+  {
+    title: "Movexa",
+    subtitle: "Smart Multi-Partner Vehicle Booking Platform",
+    description:
+      "A full-stack multi-partner vehicle booking platform with live Socket.io GPS tracking, OSRM routing, Razorpay checkout, Video KYC onboarding, and AI-assisted ride chat.",
+    tags: ["Next.js", "TypeScript", "Socket.io", "MongoDB", "Razorpay"],
+    image: project2,
+    link: "https://movexa-git-main-chityalasriram7522s-projects.vercel.app/",
+  },
+  {
+    title: "Gita AI",
+    subtitle: "Interactive AI Scripture & Voice PWA",
+    description:
+      "A multimedia Progressive Web App delivering the 18 chapters of the Bhagavad Gita in English and Telugu with 3D visuals, devotional audio, and a Gemini AI assistant with voice narration.",
+    tags: ["PWA", "Google Gemini", "Node.js", "Voice Narration"],
+    image: gitaImg,
+    link: "https://chityalasriram7522.github.io/Gita-AI/",
+  },
+  {
+    title: "Claimly",
+    subtitle: "AI Claim Denial Prevention Platform",
+    description:
+      "An AI-powered healthcare provider claim denial prevention and insurance policy management platform that audits health claims before submission using a 16-factor intelligence engine.",
+    tags: ["React 19", "FastAPI", "Python", "Tailwind CSS"],
+    image: project3,
+    link: "https://chityalasriram7522.github.io/Claimly-Smart-claims.-Zero-denials./",
+  },
+  {
     title: "Hospital Management Assistant",
     subtitle: "AI Powered Healthcare Platform",
     description:
       "A voice-enabled assistant that streamlines hospital workflows using speech recognition and synthesis for hands-free interaction.",
     tags: ["React", "Web Speech API", "Speech Synthesis"],
-    image: project1,
+    image: hospitalImg,
     link: "https://chityalasriram7522.github.io/Hospital-Management-Assistant-Using-React/",
-  },
-  {
-    title: "Dwaraka Foundation",
-    subtitle: "Full Stack Donation Platform",
-    description:
-      "An end-to-end donation platform enabling secure contributions, campaign tracking and transparent fund management.",
-    tags: ["Node.js", "MongoDB", "JavaScript"],
-    image: project2,
-    link: "https://chityalasriram7522.github.io/Dwaraka-Foundation-Social-Impact-Platform-using-Javascript/",
-  },
-  {
-    title: "Bhagavad Gita Digital",
-    subtitle: "Interactive Knowledge Platform",
-    description:
-      "A digital library of verses with a powerful search engine, letting users explore teachings instantly and intuitively.",
-    tags: ["React", "JSON", "Search Engine"],
-    image: project3,
-    link: "https://chityalasriram7522.github.io/Bhagavad-Gita-Book/",
   },
 ];
 
