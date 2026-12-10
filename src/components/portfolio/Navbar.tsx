@@ -26,28 +26,21 @@ export function Navbar() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4"
+      className="fixed inset-x-0 top-0 z-50"
     >
       <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${
+        className={`relative mx-auto flex h-14 max-w-full items-center justify-between border-b px-4 transition-all duration-300 sm:px-10 ${
           scrolled
-            ? "border border-[#c9a66b]/30 bg-[#191819]/92 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.55)] backdrop-blur-md"
-            : "border border-white/10 bg-[#191819]/75 backdrop-blur-md"
+            ? "border-[#c9a66b]/35 bg-[#191819]/95 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-md"
+            : "border-white/10 bg-[#191819]/90 backdrop-blur-md"
         }`}
       >
-        <a
-          href="#home"
-          className="rounded-lg bg-gradient-to-b from-[#dfc082] to-[#b08744] px-3.5 py-1.5 font-display text-base font-black tracking-tight text-[#191819] shadow-md"
-        >
-          SRI RAM.
-        </a>
-
-        <ul className="hidden items-center gap-2 md:flex">
-          {links.map((l) => (
+        <ul className="hidden items-center gap-5 md:flex">
+          {links.slice(0, 3).map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="rounded-lg px-3 py-2 text-xs font-semibold uppercase tracking-widest text-white/75 transition-colors hover:text-[#dfc082]"
+                className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-[#dfc082]"
               >
                 {l.label}
               </a>
@@ -55,12 +48,29 @@ export function Navbar() {
           ))}
         </ul>
 
+        {/* Centered hanging gold ribbon badge matching reference */}
         <a
-          href="#contact"
-          className="hidden rounded-full bg-gradient-to-r from-[#b91c1f] to-[#d9383a] px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white shadow-md transition-all hover:shadow-[0_0_24px_rgba(217,56,58,0.55)] md:inline-block"
+          href="#home"
+          className="relative top-2 z-10 flex flex-col items-center bg-gradient-to-b from-[#dfc082] via-[#c7a05d] to-[#9f7836] px-6 py-2.5 text-[#191819] shadow-[0_10px_24px_rgba(0,0,0,0.45)] md:absolute md:left-1/2 md:-translate-x-1/2"
+          style={{ clipPath: "polygon(0 0, 100% 0, 100% 86%, 50% 100%, 0 86%)" }}
         >
-          Contact Me
+          <span className="font-display text-sm font-black tracking-[0.18em]">SRI RAM</span>
+          <span className="text-[8px] font-bold uppercase tracking-[0.28em] opacity-80">
+            PORTFOLIO
+          </span>
         </a>
+
+        <div className="hidden items-center gap-5 md:flex">
+          {links.slice(3).map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-[#dfc082]"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
 
         <button
           aria-label="Toggle menu"

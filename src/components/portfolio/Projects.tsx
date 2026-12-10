@@ -92,30 +92,30 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="paper-cut overflow-hidden rounded-[28px] border border-white/70 bg-white text-[#1b1a1d]"
+      className="overflow-hidden border border-white/25 bg-[#c9282b] text-white shadow-[0_24px_55px_-15px_rgba(40,4,6,0.55)]"
     >
       <button
         onClick={() => setOpen((v) => !v)}
         className="group flex w-full items-center gap-4 px-5 py-6 text-left sm:px-8"
       >
-        <span className="font-black-display text-3xl text-[#9e1316]/25 transition-colors group-hover:text-[#b91c1f] sm:text-5xl">
+        <span className="font-black-display text-3xl text-white/30 transition-colors group-hover:text-white sm:text-5xl">
           0{index + 1}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-[#1b1a1d] sm:text-2xl">
+          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-white sm:text-2xl">
             {project.title}
           </h3>
-          <p className="truncate text-xs text-[#5e5659] sm:text-sm">{project.subtitle}</p>
+          <p className="truncate text-xs text-white/80 sm:text-sm">{project.subtitle}</p>
         </div>
         <a
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
+          className={`shrink-0 items-center gap-2 border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
             open
-              ? "border-[#b91c1f] bg-[#b91c1f] text-white"
-              : "border-[#9e1316]/30 text-[#9e1316] group-hover:border-[#b91c1f] group-hover:bg-[#b91c1f] group-hover:text-white"
+              ? "border-white bg-white text-[#9e1316]"
+              : "border-white/60 text-white group-hover:border-white group-hover:bg-white group-hover:text-[#9e1316]"
           } inline-flex`}
         >
           Live <span className="hidden sm:inline">Project</span>
@@ -161,15 +161,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                     style={project.gallery ? undefined : { objectPosition: "left" }} />
                 </div>
               </div>
-              <div className="px-2 pt-5 sm:px-3">
-                <p className="max-w-2xl text-sm leading-relaxed text-[#5e5659]">
+              <div className="px-2 pt-5 pb-3 sm:px-3">
+                <p className="max-w-2xl text-sm leading-relaxed text-white/90">
                   {project.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#9e1316]/15 bg-[#9e1316]/6 px-3 py-1 text-xs font-medium text-[#9e1316]"
+                      className="border border-white/40 bg-white/10 px-3 py-1 text-xs font-medium text-white"
                     >
                       {tag}
                     </span>
