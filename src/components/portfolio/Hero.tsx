@@ -8,92 +8,98 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 pt-28 pb-10"
+      className="halftone-bg relative flex min-h-screen flex-col justify-between overflow-hidden bg-[#B11E23] pt-24 text-[#F3E7CE]"
     >
-      {/* Dual Red & Electric Blue ambient NYC night lighting */}
-      <div className="pointer-events-none absolute -top-24 left-1/3 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-[#E62429]/18 blur-[160px]" />
-      <div className="pointer-events-none absolute top-1/4 right-1/4 h-[440px] w-[440px] rounded-full bg-[#1677FF]/16 blur-[160px]" />
       <NycSkylineOverlay />
 
-      <div className="relative mx-auto w-full max-w-7xl">
-        {/* Big chrome headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="relative z-0 whitespace-nowrap text-center font-black-display uppercase leading-[0.85] tracking-tight chrome-text"
-          style={{ fontSize: "clamp(1.75rem, 9vw, 11rem)" }}
-        >
-          Hi, I'm Sri Ram
-        </motion.h1>
-
-        {/* Layered photo + side content */}
-        <div className="relative -mt-4 flex flex-col items-center sm:-mt-10">
-          {/* Portrait */}
+      <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl items-center gap-10 px-4 py-12 md:grid-cols-12">
+        {/* Left: Bold vintage comic-poster masthead & typography */}
+        <div className="text-center md:col-span-7 md:text-left">
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="pointer-events-none relative z-10"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 border-2 border-[#111113] bg-[#F3E7CE] px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.22em] text-[#111113] shadow-[4px_4px_0_#111113]"
           >
-            <div className="absolute -inset-8 rounded-full bg-gradient-to-tr from-[#E62429]/28 via-transparent to-[#1677FF]/28 blur-3xl" />
-            
-           <img
-  src={portrait}
-  alt="Chityala Sri Ram"
-  width={896}
-  height={1152}
- className="relative h-[58vw] max-h-[650px] min-h-[300px] w-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
-//   style={{
-//   WebkitMaskImage:
-//     "radial-gradient(ellipse at bottom, black 75%, transparent 100%)",
-//   maskImage:
-//     "radial-gradient(ellipse at bottom, black 75%, transparent 100%)",
-     
-// }}
-style={{
-    WebkitMaskImage:
-      "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
-    maskImage:
-      "linear-gradient(to bottom, black 0%, black 70%, transparent 100%)",
-  }}
-/>
+            <span className="h-2 w-2 bg-[#B11E23]" />
+            The Amazing Portfolio · Vol. 2026
           </motion.div>
 
-          {/* description bottom-left */}
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.08 }}
+            className="chrome-text mt-6 font-black-display uppercase leading-[0.86] tracking-tight"
+            style={{ fontSize: "clamp(2.8rem, 7.2vw, 6.2rem)" }}
+          >
+            Hi, I&apos;m
+            <br />
+            Sri Ram
+          </motion.h1>
+
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="z-20 mt-2 max-w-xs text-center text-sm font-bold uppercase leading-relaxed tracking-wider text-[#A1A1AA] sm:absolute sm:left-0 sm:top-1/3 sm:text-left"
+            transition={{ duration: 0.55, delay: 0.18 }}
+            className="mx-auto mt-6 max-w-lg border-l-4 border-[#111113] bg-[#111113]/25 px-4 py-3 text-sm font-bold uppercase leading-relaxed tracking-wider text-[#F3E7CE] md:mx-0"
           >
-            Full Stack Developer &amp; AI Engineer crafting scalable web &amp; agentic systems ✦
+            Full Stack Developer &amp; AI Engineer crafting agentic systems &amp; bold modern web platforms ✦
           </motion.p>
 
-          {/* CTA bottom-left side-by-side */}
-<motion.div
-  initial={{ opacity: 0, y: 16 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: 0.35 }}
-  className="z-20 mt-6 flex flex-wrap items-center justify-start gap-4 sm:absolute sm:left-0 sm:top-[65%] sm:flex-row sm:items-center"
->
-  <a
-    href="#contact"
-    className="gradient-pill inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground"
-  >
-    Contact Me
-    <ArrowRight className="h-4 w-4" />
-  </a>
-  <a
-    href={resume}
-    download="SRIRAM_RESUME_AI.pdf"
-    className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-white/10"
-  >
-    <Download className="h-4 w-4" />
-    Resume
-  </a>
-</motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.25 }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-4 md:justify-start"
+          >
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-md border-2 border-[#111113] bg-[#F3E7CE] px-7 py-3.5 text-xs font-black uppercase tracking-widest text-[#111113] shadow-[5px_5px_0_#111113] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#133C68] hover:text-[#F3E7CE] hover:shadow-[7px_7px_0_#111113]"
+            >
+              Contact Me
+              <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href={resume}
+              download="SRIRAM_RESUME_AI.pdf"
+              className="inline-flex items-center gap-2 rounded-md border-2 border-[#111113] bg-[#111113] px-6 py-3.5 text-xs font-black uppercase tracking-widest text-[#F3E7CE] shadow-[5px_5px_0_#133C68] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#133C68] hover:shadow-[7px_7px_0_#111113]"
+            >
+              <Download className="h-4 w-4" />
+              Resume
+            </a>
+          </motion.div>
         </div>
+
+        {/* Right: Framed comic-panel portrait card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.15 }}
+          className="relative mx-auto w-72 sm:w-80 md:col-span-5 md:w-[360px]"
+        >
+          <div className="relative overflow-hidden rounded-lg border-[3px] border-[#111113] bg-[#133C68] shadow-[10px_10px_0_#111113]">
+            <div className="halftone-cream pointer-events-none absolute inset-0 z-10" />
+            <div className="flex items-center justify-between border-b-2 border-[#111113] bg-[#F3E7CE] px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#111113]">
+              <span>DAILY PORTFOLIO</span>
+              <span>NYC · EDITION</span>
+            </div>
+            <img
+              src={portrait}
+              alt="Chityala Sri Ram"
+              width={896}
+              height={1152}
+              className="relative z-0 h-[340px] w-full object-cover object-top sm:h-[400px]"
+            />
+            <div className="border-t-2 border-[#111113] bg-[#111113] px-4 py-2 text-center text-[11px] font-black uppercase tracking-[0.22em] text-[#F3E7CE]">
+              Full Stack · Generative AI · Agents
+            </div>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom collector-edition editorial ticker strip matching poster 1 */}
+      <div className="relative z-10 border-y-2 border-[#111113] bg-[#111113] px-4 py-3 text-center text-[11px] font-black uppercase tracking-[0.26em] text-[#F3E7CE]">
+        TURNING IDEAS INTO INTELLIGENT SOFTWARE • JAVA · PYTHON · REACT · LANGGRAPH · AWS
       </div>
     </section>
   );

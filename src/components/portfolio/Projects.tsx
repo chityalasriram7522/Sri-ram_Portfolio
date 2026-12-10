@@ -91,34 +91,36 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="glass glow-border overflow-hidden rounded-[28px]"
+      className="overflow-hidden rounded-lg border-[3px] border-[#111113] bg-[#F3E7CE] text-[#111113] shadow-[8px_8px_0_#111113]"
     >
       <button
         onClick={() => setOpen((v) => !v)}
-        className="group flex w-full items-center gap-4 px-5 py-6 text-left sm:px-8"
+        className="group flex w-full items-center gap-4 px-5 py-5 text-left sm:px-8"
       >
         <span
           className={`font-black-display text-3xl transition-colors sm:text-5xl ${
-            open ? "text-gradient" : "text-white/20 group-hover:text-white"
+            open ? "text-[#B11E23]" : "text-[#111113]/25 group-hover:text-[#B11E23]"
           }`}
         >
           0{index + 1}
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-white sm:text-2xl">
+          <h3 className="truncate font-black-display text-base uppercase tracking-wide text-[#111113] sm:text-2xl">
             {project.title}
           </h3>
-          <p className="truncate text-xs text-[#A1A1AA] sm:text-sm">{project.subtitle}</p>
+          <p className="truncate text-xs font-semibold text-[#133C68] sm:text-sm">
+            {project.subtitle}
+          </p>
         </div>
         <a
           href={project.link}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className={`shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all sm:text-xs ${
+          className={`shrink-0 items-center gap-2 rounded-md border-2 border-[#111113] px-4 py-2 text-[10px] font-black uppercase tracking-widest shadow-[3px_3px_0_#111113] transition-all sm:text-xs ${
             open
-              ? "border-[#E62429]/60 bg-gradient-to-r from-[#E62429]/20 to-[#1677FF]/20 text-white"
-              : "border-white/20 text-[#A1A1AA] group-hover:border-[#1677FF]/60 group-hover:text-white"
+              ? "bg-[#B11E23] text-[#F3E7CE]"
+              : "bg-white text-[#111113] group-hover:bg-[#133C68] group-hover:text-[#F3E7CE]"
           } inline-flex`}
         >
           Live <span className="hidden sm:inline">Project</span>
@@ -135,10 +137,10 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             transition={{ duration: 0.4, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <div className="px-3 pb-3 sm:px-5 sm:pb-5">
+            <div className="border-t-2 border-[#111113] bg-white/60 px-3 pt-4 pb-5 sm:px-6 sm:pb-6">
               {/* gallery */}
               <div className="grid gap-3 sm:grid-cols-3">
-                <div className="overflow-hidden rounded-2xl border border-white/10 sm:col-span-2">
+                <div className="overflow-hidden rounded-md border-2 border-[#111113] shadow-[4px_4px_0_#111113] sm:col-span-2">
                   <img
                     src={mainImage}
                     alt={project.title}
@@ -149,7 +151,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                   />
                 </div>
                 <div className="grid grid-rows-2 gap-3">
-                  <div className="hidden overflow-hidden rounded-2xl border border-white/10 sm:block">
+                  <div className="hidden overflow-hidden rounded-md border-2 border-[#111113] shadow-[4px_4px_0_#111113] sm:block">
                     <img
                       src={topRightImage}
                       alt=""
@@ -159,7 +161,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                       style={project.gallery ? undefined : { objectPosition: "right" }}
                     />
                   </div>
-                  <div className="hidden overflow-hidden rounded-2xl border border-white/10 sm:block">
+                  <div className="hidden overflow-hidden rounded-md border-2 border-[#111113] shadow-[4px_4px_0_#111113] sm:block">
                     <img
                       src={bottomRightImage}
                       alt=""
@@ -171,15 +173,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                   </div>
                 </div>
               </div>
-              <div className="px-2 pt-5 sm:px-3">
-                <p className="max-w-2xl text-sm leading-relaxed text-[#A1A1AA]">
+              <div className="px-1 pt-5">
+                <p className="max-w-2xl text-sm font-medium leading-relaxed text-[#242124]">
                   {project.description}
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/85"
+                      className="border-2 border-[#111113] bg-[#F3E7CE] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#111113]"
                     >
                       {tag}
                     </span>
@@ -196,22 +198,28 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="relative px-4 py-28">
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[420px] w-[420px] rounded-full bg-[#E62429]/12 blur-[160px]" />
-      <div className="pointer-events-none absolute left-0 bottom-1/4 h-[380px] w-[380px] rounded-full bg-[#1677FF]/12 blur-[160px]" />
+    <section
+      id="projects"
+      className="halftone-bg relative border-b-2 border-[#111113] bg-[#B11E23] px-4 py-28 text-[#F3E7CE]"
+    >
       <div className="mx-auto max-w-6xl">
+        <div className="text-center">
+          <span className="inline-block border-2 border-[#111113] bg-[#F3E7CE] px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.25em] text-[#111113] shadow-[3px_3px_0_#111113]">
+            03 / Featured Issues
+          </span>
+        </div>
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="text-center font-black-display uppercase leading-[0.85] tracking-tight chrome-text"
-          style={{ fontSize: "clamp(2.75rem, 12vw, 8rem)" }}
+          className="chrome-text mt-4 text-center font-black-display uppercase leading-[0.85] tracking-tight"
+          style={{ fontSize: "clamp(2.75rem, 12vw, 7.5rem)" }}
         >
           Projects
         </motion.h2>
 
-        <div className="mt-14 flex flex-col gap-4">
+        <div className="mt-14 flex flex-col gap-5">
           {projects.map((project, i) => (
             <ProjectRow key={project.title} project={project} index={i} />
           ))}

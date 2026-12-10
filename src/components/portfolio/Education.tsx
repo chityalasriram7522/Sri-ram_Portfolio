@@ -47,16 +47,16 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
       whileHover={{ y: -4 }}
-      className="glass glow-border flex items-center gap-4 rounded-2xl p-4"
+      className="comic-panel flex items-center gap-4 rounded-lg p-4"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E62429]/15 to-[#1677FF]/15 text-white">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-[#111113] bg-[#B11E23] text-[#F3E7CE]">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <span className="block text-xs font-medium uppercase tracking-wider text-[#1677FF]">
+        <span className="block text-xs font-extrabold uppercase tracking-wider text-[#133C68]">
           {cert.issuer}
         </span>
-        <span className="font-medium text-white">{cert.title}</span>
+        <span className="font-extrabold text-[#111113]">{cert.title}</span>
       </div>
     </motion.div>
   );
@@ -64,7 +64,10 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
 
 export function Education() {
   return (
-    <section id="education" className="relative px-4 py-24">
+    <section
+      id="education"
+      className="halftone-bg relative border-b-2 border-[#111113] bg-[#F3E7CE] px-4 py-24 text-[#111113]"
+    >
       <div className="mx-auto max-w-6xl">
         <SectionTitle index="04 / Education" outline="Education" highlight="& Certs" />
 
@@ -72,10 +75,10 @@ export function Education() {
         <div className="mt-12 grid gap-16 lg:grid-cols-12 lg:gap-20">
           {/* Timeline */}
           <div className="lg:col-span-4">
-            <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
-              Education <span className="text-gradient">Timeline</span>
+            <h2 className="mb-8 font-display text-3xl font-black uppercase sm:text-4xl">
+              Education <span className="text-[#B11E23]">Timeline</span>
             </h2>
-            <div className="relative border-l border-white/10 pl-8">
+            <div className="relative border-l-2 border-[#111113] pl-8">
               {education.map((item, i) => (
                 <motion.div
                   key={item.title}
@@ -85,15 +88,15 @@ export function Education() {
                   transition={{ duration: 0.6, delay: i * 0.1 }}
                   className="relative pb-8"
                 >
-                  <span className="absolute -left-[42px] flex h-7 w-7 items-center justify-center rounded-full bg-primary text-primary-foreground glow">
+                  <span className="absolute -left-[43px] flex h-8 w-8 items-center justify-center rounded-md border-2 border-[#111113] bg-[#B11E23] text-[#F3E7CE] shadow-[3px_3px_0_#111113]">
                     <GraduationCap className="h-4 w-4" />
                   </span>
-                  <span className="text-xs font-medium uppercase tracking-widest text-primary">
+                  <span className="text-xs font-black uppercase tracking-widest text-[#133C68]">
                     {item.period}
                   </span>
-                  <h3 className="mt-2 font-display text-xl font-semibold">{item.title}</h3>
-                  <p className="mt-1 text-muted-foreground">{item.place}</p>
-                  <span className="mt-3 inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
+                  <h3 className="mt-2 font-display text-xl font-black">{item.title}</h3>
+                  <p className="mt-1 font-medium text-[#3b373b]">{item.place}</p>
+                  <span className="mt-3 inline-block border-2 border-[#111113] bg-[#111113] px-3 py-1 text-xs font-black uppercase tracking-wider text-[#F3E7CE]">
                     {item.note}
                   </span>
                 </motion.div>
@@ -103,7 +106,7 @@ export function Education() {
 
           {/* Certifications */}
           <div className="lg:col-span-8 lg:pl-8">
-            <h2 className="mb-8 font-black-display text-3xl uppercase tracking-wide text-gradient sm:text-4xl">
+            <h2 className="mb-8 font-black-display text-3xl uppercase tracking-wide text-[#B11E23] sm:text-4xl">
               Certifications
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">

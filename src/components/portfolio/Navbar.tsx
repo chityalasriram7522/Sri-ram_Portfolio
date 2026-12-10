@@ -50,22 +50,23 @@ export function Navbar() {
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed inset-x-0 top-0 z-50 px-4 pt-4"
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className="fixed inset-x-0 top-0 z-50 px-4 pt-3"
     >
       <nav
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl px-5 py-3 transition-all duration-300 ${
-          scrolled
-            ? "glass shadow-[0_12px_40px_-15px_rgba(230,36,41,0.3)]"
-            : "border border-transparent"
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-lg border-2 border-[#111113] bg-[#F3E7CE] px-4 py-2.5 text-[#111113] transition-all duration-300 ${
+          scrolled ? "shadow-[6px_6px_0_#111113]" : "shadow-[4px_4px_0_#111113]"
         }`}
       >
         <a
           href="#home"
           onClick={() => setActive("#home")}
-          className="font-display text-xl font-black tracking-tight text-white"
+          className="flex items-center gap-2 font-display text-lg font-black uppercase tracking-tight text-[#111113]"
         >
-          SRI RAM<span className="text-gradient">.</span>
+          <span className="border-2 border-[#111113] bg-[#B11E23] px-2 py-0.5 text-xs font-black text-[#F3E7CE]">
+            #01
+          </span>
+          <span>SRI RAM</span>
         </a>
 
         <ul className="hidden items-center gap-1 md:flex">
@@ -76,15 +77,15 @@ export function Navbar() {
                 <a
                   href={l.href}
                   onClick={() => setActive(l.href)}
-                  className={`relative rounded-xl px-3.5 py-2 text-xs font-semibold uppercase tracking-widest transition-colors ${
-                    isActive ? "text-white" : "text-[#A1A1AA] hover:text-white"
+                  className={`relative rounded-md px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-widest transition-colors ${
+                    isActive ? "text-[#F3E7CE]" : "text-[#111113] hover:text-[#B11E23]"
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl border border-[#E62429]/45 bg-gradient-to-r from-[#E62429]/20 to-[#1677FF]/20 shadow-[0_0_20px_-6px_rgba(22,119,255,0.55)]"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-md border-2 border-[#111113] bg-[#B11E23]"
                     />
                   )}
                   {l.label}
@@ -96,7 +97,7 @@ export function Navbar() {
 
         <a
           href="#contact"
-          className="gradient-pill hidden rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-primary-foreground md:inline-block"
+          className="hidden rounded-md border-2 border-[#111113] bg-[#133C68] px-4 py-2 text-xs font-extrabold uppercase tracking-widest text-[#F3E7CE] shadow-[3px_3px_0_#111113] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#111113] md:inline-block"
         >
           Contact Me
         </a>
@@ -104,7 +105,7 @@ export function Navbar() {
         <button
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg p-2 text-foreground md:hidden"
+          className="rounded-md border-2 border-[#111113] p-1.5 text-[#111113] md:hidden"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -116,14 +117,14 @@ export function Navbar() {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="glass mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl p-3 md:hidden"
+            className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-lg border-2 border-[#111113] bg-[#F3E7CE] p-3 text-[#111113] shadow-[6px_6px_0_#111113] md:hidden"
           >
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-4 py-3 text-sm font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:bg-white/5 hover:text-foreground"
+                  className="block rounded-md px-4 py-2.5 text-sm font-extrabold uppercase tracking-widest transition-colors hover:bg-[#B11E23] hover:text-[#F3E7CE]"
                 >
                   {l.label}
                 </a>

@@ -71,24 +71,24 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
-      whileHover={{ y: -6 }}
-      className="group glass glow-border flex items-center gap-3 rounded-2xl px-4 py-3.5"
+      className="comic-panel group flex items-center gap-3 rounded-lg px-4 py-3.5"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E62429]/15 to-[#1677FF]/15 text-xl text-white transition-colors group-hover:from-[#E62429]/30 group-hover:to-[#1677FF]/30">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 border-[#111113] bg-[#B11E23] text-xl text-[#F3E7CE] transition-colors group-hover:bg-[#133C68]">
         <Icon />
       </span>
-      <span className="text-sm font-medium text-white">{skill.name}</span>
+      <span className="text-sm font-extrabold text-[#111113]">{skill.name}</span>
     </motion.div>
   );
 }
 
 export function Skills() {
   return (
-    <section id="skills" className="relative px-4 py-24">
-      <div className="pointer-events-none absolute left-1/3 top-1/3 h-[380px] w-[380px] -translate-x-1/2 rounded-full bg-[#E62429]/10 blur-[150px]" />
-      <div className="pointer-events-none absolute right-1/4 top-1/2 h-[380px] w-[380px] rounded-full bg-[#1677FF]/12 blur-[150px]" />
+    <section
+      id="skills"
+      className="halftone-cream relative border-b-2 border-[#111113] bg-[#111113] px-4 py-24 text-[#F3E7CE]"
+    >
       <div className="mx-auto max-w-6xl">
-        <SectionTitle index="02 / Skills" outline="Skills" highlight="& Tools" />
+        <SectionTitle index="02 / Skills" outline="Skills" highlight="& Tools" dark />
 
         <div className="mt-12">
           {groups.map((group) => (
