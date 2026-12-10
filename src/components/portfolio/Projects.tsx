@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import project1 from "@/assets/project-1.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
+import studentos1 from "@/assets/studentos-1.jpg";
+import studentos2 from "@/assets/studentos-2.jpg";
+import studentos3 from "@/assets/studentos-3.jpg";
 import hospitalImg from "@/assets/Screenshot 2026-04-30 110228.png";
 import gitaImg from "@/assets/Screenshot 2026-06-20 130409.png";
 
@@ -13,6 +15,7 @@ type Project = {
   description: string;
   tags: string[];
   image: string;
+  gallery?: [string, string, string];
   link: string;
 };
 
@@ -23,7 +26,8 @@ const projects: Project[] = [
     description:
       "A full-stack, multi-agent AI learning, coding, and career assistant powered by a LangGraph orchestrator across 6 specialized agents with persistent SQL memory and RAG vector search.",
     tags: ["LangGraph", "FastAPI", "Google Gemini", "React", "ChromaDB"],
-    image: project1,
+    image: studentos1,
+    gallery: [studentos1, studentos2, studentos3],
     link: "https://student-os-ai-ai-powered-student-as.vercel.app",
   },
   {
@@ -66,6 +70,11 @@ const projects: Project[] = [
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   const [open, setOpen] = useState(index === 0);
+  const [mainImage, topRightImage, bottomRightImage] = project.gallery ?? [
+    project.image,
+    project.image,
+    project.image,
+  ];
 
   return (
     <motion.div
@@ -117,7 +126,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               {/* gallery */}
               <div className="grid gap-3 sm:grid-cols-3">
                 <img
-                  src={project.image}
+                  src={mainImage}
                   alt={project.title}
                   loading="lazy"
                   width={896}
@@ -126,20 +135,20 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                 />
                 <div className="grid grid-rows-2 gap-3">
                   <img
-                    src={project.image}
+                    src={topRightImage}
                     alt=""
                     aria-hidden
                     loading="lazy"
                     className="hidden h-full w-full rounded-2xl object-cover sm:block"
-                    style={{ objectPosition: "right" }}
+                    style={project.gallery ? undefined : { objectPosition: "right" }}
                   />
                   <img
-                    src={project.image}
+                    src={bottomRightImage}
                     alt=""
                     aria-hidden
                     loading="lazy"
                     className="hidden h-full w-full rounded-2xl object-cover sm:block"
-                    style={{ objectPosition: "left" }}
+                    style={project.gallery ? undefined : { objectPosition: "left" }}
                   />
                 </div>
               </div>
