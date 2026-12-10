@@ -37,7 +37,53 @@
   --color-ring: var(--ring);
 }
 
+/* Default: Original Dark UI */
 :root {
+  --radius: 1rem;
+
+  --background: oklch(0.04 0 0);
+  --foreground: oklch(1 0 0);
+
+  --card: oklch(0.13 0.004 286);
+  --card-foreground: oklch(1 0 0);
+
+  --popover: oklch(0.13 0.004 286);
+  --popover-foreground: oklch(1 0 0);
+
+  --primary: oklch(0.64 0.23 303);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.52 0.25 295);
+  --secondary-foreground: oklch(1 0 0);
+
+  --muted: oklch(0.18 0.006 286);
+  --muted-foreground: oklch(0.72 0.012 286);
+
+  --accent: oklch(0.64 0.23 303);
+  --accent-foreground: oklch(1 0 0);
+
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(1 0 0);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.64 0.23 303);
+
+  /* effects */
+  --glow-primary: oklch(0.64 0.23 303 / 0.55);
+  --gradient-pill: linear-gradient(
+    90deg,
+    oklch(0.7 0.21 12),
+    oklch(0.64 0.23 303),
+    oklch(0.78 0.17 60)
+  );
+  --gradient-primary: linear-gradient(135deg, oklch(0.64 0.23 303), oklch(0.52 0.25 295));
+  --shadow-glow: 0 0 40px -6px var(--glow-primary);
+  --shadow-card: 0 24px 60px -24px oklch(0 0 0 / 0.8);
+}
+
+/* Light Mode: Spider-Man Comic-Poster UI */
+html.comic-light {
   --radius: 0.5rem;
 
   --background: #eae2d0;
@@ -56,25 +102,14 @@
   --secondary-foreground: #f3e7ce;
 
   --muted: #8f161a;
-  --muted-foreground: #e6d5b4;
+  --muted-foreground: #242124;
 
   --accent: #133c68;
   --accent-foreground: #f3e7ce;
 
-  --destructive: #dc2626;
-  --destructive-foreground: #f3e7ce;
-
   --border: #111113;
   --input: #111113;
   --ring: #133c68;
-
-  /* effects */
-  --glow-primary: rgba(17, 17, 19, 0.35);
-  --glow-secondary: rgba(19, 60, 104, 0.35);
-  --gradient-pill: linear-gradient(90deg, #b11e23 0%, #133c68 100%);
-  --gradient-primary: linear-gradient(135deg, #b11e23, #133c68);
-  --shadow-glow: 6px 6px 0px #111113;
-  --shadow-card: 8px 8px 0px #111113;
 }
 
 @layer base {
@@ -94,6 +129,10 @@
   }
 
   ::selection {
+    background-color: oklch(0.64 0.23 303 / 0.35);
+  }
+
+  html.comic-light ::selection {
     background-color: #111113;
     color: #f3e7ce;
   }
@@ -117,8 +156,27 @@
     font-family: var(--font-black);
     font-weight: 400;
   }
-  /* Vintage ink display text on newsprint cream */
+  /* Glossy chrome / metallic display text (Dark UI) */
   .chrome-text {
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #e8eef5 28%,
+      #b8c4d4 50%,
+      #ffffff 60%,
+      #9aa7ba 78%,
+      #cfd8e4 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 30px rgba(255, 255, 255, 0.15);
+  }
+  /* Vintage ink display text on newsprint cream (Light Comic UI) */
+  html.comic-light .chrome-text {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
     color: #111113;
     text-shadow: 4px 4px 0px #b82025;
   }
@@ -131,9 +189,46 @@
     text-shadow: 3px 3px 0px rgba(177, 30, 35, 0.22);
   }
   .text-gradient {
-    color: #b11e23;
+    background: var(--gradient-pill);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
-  /* Ben-Day comic halftone dot pattern */
+  .glass {
+    background: oklch(1 0 0 / 0.04);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid oklch(1 0 0 / 0.08);
+  }
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-text {
+    text-shadow: 0 0 28px var(--glow-primary);
+  }
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px oklch(1 0 0 / 0.35);
+  }
+  html.comic-light .outline-text {
+    -webkit-text-stroke: 2px #111113;
+  }
+  .outline-text-cream {
+    color: transparent;
+    -webkit-text-stroke: 2px #f3e7ce;
+  }
+  .gradient-pill {
+    background: var(--gradient-pill);
+    background-size: 200% 100%;
+    transition:
+      background-position 0.5s ease,
+      box-shadow 0.3s ease;
+  }
+  .gradient-pill:hover {
+    background-position: 100% 0;
+    box-shadow: 0 0 32px -4px oklch(0.64 0.23 303 / 0.7);
+  }
+
+  /* Comic-poster utilities (Light Mode) */
   .halftone-bg {
     background-image: radial-gradient(rgba(17, 17, 19, 0.16) 1.25px, transparent 1.25px);
     background-size: 8px 8px;
@@ -142,7 +237,6 @@
     background-image: radial-gradient(rgba(243, 231, 206, 0.12) 1.25px, transparent 1.25px);
     background-size: 9px 9px;
   }
-  /* Cross-hatch comic shading texture */
   .crosshatch-bg {
     background-image:
       repeating-linear-gradient(
@@ -160,7 +254,6 @@
         transparent 7px
       );
   }
-  /* Crisp ink comic panels */
   .comic-panel {
     background-color: #f3e7ce;
     color: #111113;
@@ -174,60 +267,8 @@
     transform: translate(-2px, -2px);
     box-shadow: 9px 9px 0px #111113;
   }
-  .comic-panel-dark {
-    background-color: #111113;
-    color: #f3e7ce;
-    border: 2.5px solid #f3e7ce;
-    box-shadow: 6px 6px 0px #133c68;
-  }
-  .glass {
-    background-color: #f3e7ce;
-    color: #111113;
-    border: 2px solid #111113;
-    box-shadow: 5px 5px 0px #111113;
-  }
-  .glow {
-    box-shadow: 6px 6px 0px #111113;
-  }
-  .glow-border {
-    border: 2px solid #111113;
-    box-shadow: 5px 5px 0px #111113;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-  .glow-border:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 8px 8px 0px #111113;
-  }
-  .glow-text {
-    text-shadow: 3px 3px 0px #111113;
-  }
   .web-animate {
     animation: webPulse 8s ease-in-out infinite;
-  }
-  .outline-text {
-    color: transparent;
-    -webkit-text-stroke: 2px #111113;
-  }
-  .outline-text-cream {
-    color: transparent;
-    -webkit-text-stroke: 2px #f3e7ce;
-  }
-  .gradient-pill {
-    background-color: #111113;
-    color: #f3e7ce;
-    border: 2px solid #111113;
-    box-shadow: 4px 4px 0px #133c68;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      background-color 0.2s ease;
-  }
-  .gradient-pill:hover {
-    background-color: #133c68;
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0px #111113;
   }
 }
 
@@ -236,12 +277,21 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #111113;
+  background: oklch(0.04 0 0);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b11e23;
-  border: 2px solid #111113;
+  background: oklch(0.3 0.08 303);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f3e7ce;
+  background: oklch(0.5 0.18 303);
+}
+
+html.comic-light ::-webkit-scrollbar-track {
+  background: #111113;
+}
+html.comic-light ::-webkit-scrollbar-thumb {
+  background: #b82025;
+  border-radius: 0;
+  border: 2px solid #111113;
 }

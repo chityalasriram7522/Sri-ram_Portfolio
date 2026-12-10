@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/portfolio/Navbar";
 import { SpiderBackdrop } from "@/components/portfolio/SpiderBackdrop";
 import { SpiderArsenal, WebScrollTracker } from "@/components/portfolio/SpiderArsenal";
+import { ThemeProvider, useTheme } from "@/components/portfolio/ThemeContext";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
 import { Skills } from "@/components/portfolio/Skills";
@@ -8,19 +9,37 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Education } from "@/components/portfolio/Education";
 import { Contact } from "@/components/portfolio/Contact";
 
-export default function App() {
+function PortfolioShell() {
+  const { isLight } = useTheme();
+
   return (
-    <main className="relative min-h-screen bg-[#EAE2D0] text-[#111113]">
-      <WebScrollTracker />
-      <SpiderBackdrop />
+    <main
+      className={`relative min-h-screen ${
+        isLight ? "bg-[#EAE2D0] text-[#111113]" : "bg-background text-foreground"
+      }`}
+    >
+      {isLight && (
+        <>
+          <WebScrollTracker />
+          <SpiderBackdrop />
+        </>
+      )}
       <Navbar />
       <Hero />
       <About />
-      <SpiderArsenal />
+      {isLight && <SpiderArsenal />}
       <Skills />
       <Projects />
       <Education />
       <Contact />
     </main>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <PortfolioShell />
+    </ThemeProvider>
   );
 }
