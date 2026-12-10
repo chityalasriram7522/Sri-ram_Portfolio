@@ -9,7 +9,7 @@ import { Contact } from "@/components/portfolio/Contact";
 
 export default function App() {
   return (
-    <main className="relative min-h-screen bg-[#B11E23] text-[#F3E7CE]">
+    <main className="relative min-h-screen bg-[#EAE2D0] text-[#111113]">
       <SpiderBackdrop />
       <Navbar />
       <Hero />

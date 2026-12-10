@@ -213,7 +213,7 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="chrome-text mt-4 text-center font-black-display uppercase leading-[0.85] tracking-tight"
+          className="chrome-text-cream mt-4 text-center font-black-display uppercase leading-[0.85] tracking-tight"
           style={{ fontSize: "clamp(2.75rem, 12vw, 7.5rem)" }}
         >
           Projects

@@ -40,17 +40,17 @@
 :root {
   --radius: 0.5rem;
 
-  --background: #b11e23;
-  --foreground: #f3e7ce;
+  --background: #eae2d0;
+  --foreground: #111113;
 
-  --card: #f3e7ce;
+  --card: #f5efe2;
   --card-foreground: #111113;
 
-  --popover: #f3e7ce;
+  --popover: #f5efe2;
   --popover-foreground: #111113;
 
-  --primary: #b11e23;
-  --primary-foreground: #f3e7ce;
+  --primary: #b82025;
+  --primary-foreground: #f5efe2;
 
   --secondary: #133c68;
   --secondary-foreground: #f3e7ce;
@@ -117,9 +117,13 @@
     font-family: var(--font-black);
     font-weight: 400;
   }
-  /* Vintage cream screen-print display text */
+  /* Vintage ink display text on newsprint cream */
   .chrome-text {
-    color: #f3e7ce;
+    color: #111113;
+    text-shadow: 4px 4px 0px #b82025;
+  }
+  .chrome-text-cream {
+    color: #f5efe2;
     text-shadow: 4px 4px 0px #111113;
   }
   .chrome-text-dark {

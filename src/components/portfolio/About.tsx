@@ -5,7 +5,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="halftone-bg relative overflow-hidden border-b-2 border-[#111113] bg-[#F3E7CE] px-4 py-24 text-[#111113]"
+      className="halftone-bg relative overflow-hidden border-b-2 border-[#111113] bg-[#F5EFE2] px-4 py-24 text-[#111113]"
     >
       <div className="relative mx-auto max-w-4xl text-center">
         <span className="inline-block border-2 border-[#111113] bg-[#133C68] px-3.5 py-1 text-[11px] font-black uppercase tracking-[0.25em] text-[#F3E7CE] shadow-[3px_3px_0_#111113]">
