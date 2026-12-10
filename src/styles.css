@@ -84,6 +84,7 @@
 
 /* Light Mode: Spider-Man Comic-Poster UI */
 html.comic-light {
+  scroll-behavior: auto;
   --radius: 0.5rem;
 
   --background: #eae2d0;

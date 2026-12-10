@@ -53,10 +53,10 @@ function CertificationCard({
   if (isLight) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: index * 0.06 }}
+        initial={{ opacity: 0, y: 22, scale: 0.96, filter: "blur(6px)" }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
         className="comic-panel flex items-center gap-4 rounded-lg p-4"
       >
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border-2 border-[#111113] bg-[#B11E23] text-[#F3E7CE]">

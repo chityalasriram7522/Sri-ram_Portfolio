@@ -40,10 +40,10 @@ function SkillCard({ skill, delay, isLight }: { skill: Skill; delay: number; isL
   if (isLight) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4, delay }}
+        initial={{ opacity: 0, y: 24, scale: 0.94, filter: "blur(6px)" }}
+        whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.48, delay, ease: [0.22, 1, 0.36, 1] }}
         className="comic-panel group flex items-center gap-3 rounded-lg px-4 py-3.5"
       >
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border-2 border-[#111113] bg-[#B11E23] text-xl text-[#F3E7CE] transition-colors group-hover:bg-[#133C68]">

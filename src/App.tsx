@@ -1,6 +1,8 @@
+import { MotionConfig } from "motion/react";
 import { Navbar } from "@/components/portfolio/Navbar";
 import { SpiderBackdrop } from "@/components/portfolio/SpiderBackdrop";
 import { SpiderArsenal, WebScrollTracker } from "@/components/portfolio/SpiderArsenal";
+import { SmoothScroll } from "@/components/portfolio/SmoothScroll";
 import { ThemeProvider, useTheme } from "@/components/portfolio/ThemeContext";
 import { Hero } from "@/components/portfolio/Hero";
 import { About } from "@/components/portfolio/About";
@@ -18,6 +20,7 @@ function PortfolioShell() {
         isLight ? "bg-[#EAE2D0] text-[#111113]" : "bg-background text-foreground"
       }`}
     >
+      <SmoothScroll />
       {isLight && (
         <>
           <WebScrollTracker />
@@ -38,8 +41,10 @@ function PortfolioShell() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <PortfolioShell />
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <PortfolioShell />
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
