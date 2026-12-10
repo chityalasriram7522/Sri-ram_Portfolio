@@ -44,8 +44,8 @@ const certifications: Certification[] = [
     detail: "Data structures, algorithmic problem solving, and object-oriented mastery in Java.",
     skills: ["Java", "Algorithms", "Data Structures"],
     icon: Code2,
-    darkCard: "bg-gradient-to-br from-[#22c55e] to-[#15803d] text-white",
-    lightCard: "bg-[#F3E7CE] text-[#111113]",
+    darkCard: "bg-gradient-to-br from-[#22c55e]/35 via-[#15803d]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#F3E7CE]/75 text-[#111113]",
   },
   {
     issuer: "Cloud",
@@ -53,8 +53,8 @@ const certifications: Certification[] = [
     detail: "Cloud automation, boto3 scripting, and scalable serverless workflows on AWS.",
     skills: ["AWS", "Python", "Cloud Automation"],
     icon: Cloud,
-    darkCard: "bg-gradient-to-br from-[#06b6d4] to-[#0e7490] text-white",
-    lightCard: "bg-[#133C68] text-[#F5EFE2]",
+    darkCard: "bg-gradient-to-br from-[#06b6d4]/35 via-[#0e7490]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#133C68]/80 text-[#F5EFE2]",
   },
   {
     issuer: "Agentic AI",
@@ -62,8 +62,8 @@ const certifications: Certification[] = [
     detail: "Multi-step reasoning agents, tool orchestration, and enterprise AI workflows.",
     skills: ["AI Agents", "Tool Calling", "Orchestration"],
     icon: Bot,
-    darkCard: "bg-gradient-to-br from-[#1677ff] to-[#1d4ed8] text-white",
-    lightCard: "bg-[#B11E23] text-[#F5EFE2]",
+    darkCard: "bg-gradient-to-br from-[#1677ff]/40 via-[#1d4ed8]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#B11E23]/80 text-[#F5EFE2]",
   },
   {
     issuer: "Deloitte",
@@ -71,8 +71,8 @@ const certifications: Certification[] = [
     detail: "Data modeling, diagnostic analytics, and business insight visualization.",
     skills: ["Analytics", "SQL", "Data Modeling"],
     icon: BarChart3,
-    darkCard: "bg-gradient-to-br from-[#8b5cf6] to-[#5b21b6] text-white",
-    lightCard: "bg-[#F5EFE2] text-[#111113]",
+    darkCard: "bg-gradient-to-br from-[#8b5cf6]/40 via-[#5b21b6]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#F5EFE2]/75 text-[#111113]",
   },
   {
     issuer: "TechAugusta",
@@ -80,8 +80,8 @@ const certifications: Certification[] = [
     detail: "Core Python programming, backend scripting, and clean modular architecture.",
     skills: ["Python", "OOP", "Scripting"],
     icon: Code2,
-    darkCard: "bg-gradient-to-br from-[#facc15] to-[#ca8a04] text-[#111113]",
-    lightCard: "bg-[#111113] text-[#F3E7CE]",
+    darkCard: "bg-gradient-to-br from-[#facc15]/35 via-[#ca8a04]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#111113]/82 text-[#F3E7CE]",
   },
   {
     issuer: "Infosys Springboard",
@@ -89,8 +89,8 @@ const certifications: Certification[] = [
     detail: "Structured prompting, few-shot design, and reliable LLM output patterns.",
     skills: ["Generative AI", "Prompting", "LLMs"],
     icon: Sparkles,
-    darkCard: "bg-gradient-to-br from-[#f97316] to-[#c2410c] text-white",
-    lightCard: "bg-[#F3E7CE] text-[#111113]",
+    darkCard: "bg-gradient-to-br from-[#f97316]/35 via-[#c2410c]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#F3E7CE]/75 text-[#111113]",
   },
   {
     issuer: "Infosys Springboard",
@@ -98,8 +98,8 @@ const certifications: Certification[] = [
     detail: "End-to-end web engineering across frontend interfaces, APIs, and databases.",
     skills: ["React", "Node.js", "REST APIs"],
     icon: Layers,
-    darkCard: "bg-gradient-to-br from-[#ec4899] to-[#be185d] text-white",
-    lightCard: "bg-[#B11E23] text-[#F5EFE2]",
+    darkCard: "bg-gradient-to-br from-[#ec4899]/35 via-[#be185d]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#B11E23]/80 text-[#F5EFE2]",
   },
   {
     issuer: "NVIDIA",
@@ -107,8 +107,8 @@ const certifications: Certification[] = [
     detail: "Foundational deep learning concepts through practical generative AI applications.",
     skills: ["Deep Learning", "GenAI", "Neural Nets"],
     icon: Cpu,
-    darkCard: "bg-gradient-to-br from-[#ef4444] to-[#991b1b] text-white",
-    lightCard: "bg-[#133C68] text-[#F5EFE2]",
+    darkCard: "bg-gradient-to-br from-[#ef4444]/35 via-[#991b1b]/25 to-white/[0.06] text-white",
+    lightCard: "bg-[#133C68]/80 text-[#F5EFE2]",
   },
 ];
 
@@ -333,12 +333,13 @@ export function Education() {
                       {/* Card Front */}
                       <div
                         style={{ backfaceVisibility: "hidden" }}
-                        className={`relative w-full overflow-hidden rounded-3xl p-6 shadow-2xl ${
+                        className={`relative w-full overflow-hidden rounded-3xl p-6 backdrop-blur-xl backdrop-saturate-150 ${
                           isLight
-                            ? `border-[3px] border-[#111113] shadow-[8px_8px_0_#111113] ${selectedCert.lightCard}`
-                            : `border border-white/25 ${selectedCert.darkCard}`
+                            ? `border-[3px] border-[#111113] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),8px_8px_0_#111113] ${selectedCert.lightCard}`
+                            : `border border-white/30 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_20px_50px_-12px_rgba(0,0,0,0.85)] ${selectedCert.darkCard}`
                         }`}
                       >
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/0 via-white/10 to-white/25" />
                         <div className="flex items-start justify-between gap-3">
                           <span className="text-xs font-black uppercase tracking-[0.22em] opacity-85">
                             {selectedCert.issuer}
@@ -384,10 +385,10 @@ export function Education() {
                           backfaceVisibility: "hidden",
                           transform: "rotateY(180deg)",
                         }}
-                        className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl p-6 shadow-2xl ${
+                        className={`absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl p-6 backdrop-blur-2xl backdrop-saturate-150 ${
                           isLight
-                            ? "border-[3px] border-[#111113] bg-[#111113] text-[#F3E7CE] shadow-[8px_8px_0_#B11E23]"
-                            : "border border-white/25 bg-[#121218] text-white"
+                            ? "border-[3px] border-[#111113] bg-[#111113]/88 text-[#F3E7CE] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),8px_8px_0_#B11E23]"
+                            : "border border-white/30 bg-white/[0.08] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_20px_50px_-12px_rgba(0,0,0,0.85)]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -469,14 +470,15 @@ export function Education() {
                         marginTop: pos === 0 ? 0 : selectedCert ? -20 : -24,
                         transformStyle: "preserve-3d",
                       }}
-                      className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl px-5 text-left shadow-[0_-4px_18px_rgba(0,0,0,0.35)] ${
+                      className={`group relative flex cursor-pointer items-center justify-between gap-3 overflow-hidden rounded-2xl px-5 text-left backdrop-blur-xl backdrop-saturate-150 ${
                         isBottomCard ? "py-5" : "pt-3.5 pb-7"
                       } ${
                         isLight
-                          ? `border-2 border-[#111113] ${cert.lightCard}`
-                          : `border border-white/15 ${cert.darkCard}`
+                          ? `border-2 border-[#111113] shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_-4px_18px_rgba(0,0,0,0.22)] ${cert.lightCard}`
+                          : `border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_-6px_22px_rgba(0,0,0,0.5)] ${cert.darkCard}`
                       }`}
                     >
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-white/0 via-white/[0.06] to-white/20" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
                           <Icon className="h-4 w-4 shrink-0 opacity-90" />
