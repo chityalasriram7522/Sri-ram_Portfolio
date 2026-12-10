@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 import studentos1 from "@/assets/studentos-1.jpg";
 import studentos2 from "@/assets/studentos-2.jpg";
 import studentos3 from "@/assets/studentos-3.jpg";
+import movexa1 from "@/assets/movexa-1.jpg";
+import movexa2 from "@/assets/movexa-2.jpg";
+import movexa3 from "@/assets/movexa-3.jpg";
 import hospitalImg from "@/assets/Screenshot 2026-04-30 110228.png";
 import gitaImg from "@/assets/Screenshot 2026-06-20 130409.png";
 
@@ -36,7 +38,8 @@ const projects: Project[] = [
     description:
       "A full-stack multi-partner vehicle booking platform with live Socket.io GPS tracking, OSRM routing, Razorpay checkout, Video KYC onboarding, and AI-assisted ride chat.",
     tags: ["Next.js", "TypeScript", "Socket.io", "MongoDB", "Razorpay"],
-    image: project2,
+    image: movexa1,
+    gallery: [movexa1, movexa2, movexa3],
     link: "https://movexa-git-main-chityalasriram7522s-projects.vercel.app/",
   },
   {
