@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
-import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaGitAlt, FaGithub, FaPython, FaFigma, FaJava } from "react-icons/fa";
-import { SiJavascript, SiMysql } from "react-icons/si";
+import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaGitAlt, FaGithub, FaPython, FaFigma, FaJava, FaAws } from "react-icons/fa";
+import { SiJavascript, SiMysql, SiExpress } from "react-icons/si";
 import { TbApi, TbDeviceMobile } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 import type { IconType } from "react-icons";
@@ -20,9 +20,11 @@ const groups: Group[] = [
       { name: "HTML5", icon: FaHtml5 },
       { name: "CSS3", icon: FaCss3Alt },
       { name: "Responsive Design", icon: TbDeviceMobile },
-       { name: "Node.js", icon: FaNodeJs },
+      { name: "Node.js", icon: FaNodeJs },
+      { name: "Express.js", icon: SiExpress },
       { name: "REST APIs", icon: TbApi },
       { name: "SQL", icon: SiMysql },
+      { name: "AWS", icon: FaAws },
        { name: "Git", icon: FaGitAlt },
       { name: "GitHub", icon: FaGithub },
       { name: "Figma", icon: FaFigma },
