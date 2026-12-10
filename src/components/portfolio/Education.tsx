@@ -47,16 +47,16 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
       whileHover={{ y: -4 }}
-      className="flex items-center gap-4 rounded-2xl border border-[#9e1316]/12 bg-white p-4 shadow-[0_12px_28px_-14px_rgba(158,19,22,0.18)] transition-all hover:border-[#b91c1f]/35 hover:shadow-[0_18px_36px_-12px_rgba(158,19,22,0.28)]"
+      className="glass flex items-center gap-4 rounded-2xl p-4 transition-shadow hover:glow"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#b91c1f]/10 text-[#9e1316]">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
         <Icon className="h-5 w-5" />
       </span>
       <div className="min-w-0">
-        <span className="block text-xs font-semibold uppercase tracking-wider text-[#b91c1f]">
+        <span className="block text-xs font-medium uppercase tracking-wider text-primary">
           {cert.issuer}
         </span>
-        <span className="font-semibold text-[#1b1a1d]">{cert.title}</span>
+        <span className="font-medium">{cert.title}</span>
       </div>
     </motion.div>
   );
@@ -64,7 +64,7 @@ function CertificationCard({ cert, index }: { cert: Certification; index: number
 
 export function Education() {
   return (
-    <section id="education" className="relative bg-[#f7f6f7] px-4 py-24">
+    <section id="education" className="relative px-4 py-24">
       <div className="mx-auto max-w-6xl">
         <SectionTitle index="04 / Education" outline="Education" highlight="& Certs" />
 
@@ -75,7 +75,7 @@ export function Education() {
             <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
               Education <span className="text-gradient">Timeline</span>
             </h2>
-            <div className="relative border-l border-[#9e1316]/25 pl-8">
+            <div className="relative border-l border-white/10 pl-8">
               {education.map((item, i) => (
                 <motion.div
                   key={item.title}

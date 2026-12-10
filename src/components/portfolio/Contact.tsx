@@ -3,7 +3,6 @@ import { motion } from "motion/react";
 import bolt from "@/assets/deco-bolt.png";
 import flower from "@/assets/deco-flower-purple.png";
 import { FaGithub, FaLinkedin, FaEnvelope, FaTwitter } from "react-icons/fa";
-import { PaperWaveBottom } from "./PaperWave";
 
 const float = { animate: { y: [0, -14, 0] } };
 
@@ -29,10 +28,7 @@ export function Contact() {
 };
 
   return (
-    <section id="contact" className="crimson-stage relative overflow-hidden px-4 pt-36 pb-20 text-white">
-      <div className="pointer-events-none absolute inset-x-0 top-0 rotate-180">
-        <PaperWaveBottom fill="#f7f6f7" accent="#ffffff" />
-      </div>
+    <section id="contact" className="relative overflow-hidden bg-white px-4 py-28 text-black">
       {/* floating 3D decorations */}
       <motion.img
         src={bolt}
@@ -78,7 +74,7 @@ export function Contact() {
           </motion.h2>
           <a
             href="mailto:chityalasriram7522@gmail.com"
-            className="mt-6 inline-block text-lg font-semibold text-[#dfc082] underline decoration-2 underline-offset-4 hover:text-white"
+            className="mt-6 inline-block text-lg font-semibold underline decoration-2 underline-offset-4 hover:text-primary"
           >
             chityalasriram7522@gmail.com
           </a>
@@ -87,34 +83,34 @@ export function Contact() {
     href={socialLinks.github}
     target="_blank"
     rel="noopener noreferrer"
-    className="rounded-full bg-white/15 p-3 text-white transition-all hover:scale-110 hover:bg-white hover:text-[#9e1316]"
+    className="transition-transform hover:scale-110"
   >
-    <FaGithub size={22} />
+    <FaGithub size={28} />
   </a>
 
   <a
     href={socialLinks.linkedin}
     target="_blank"
     rel="noopener noreferrer"
-    className="rounded-full bg-white/15 p-3 text-white transition-all hover:scale-110 hover:bg-white hover:text-[#9e1316]"
+    className="transition-transform hover:scale-110"
   >
-    <FaLinkedin size={22} />
+    <FaLinkedin size={28} />
   </a>
 
   <a
     href={socialLinks.gmail}
-    className="rounded-full bg-white/15 p-3 text-white transition-all hover:scale-110 hover:bg-white hover:text-[#9e1316]"
+    className="transition-transform hover:scale-110"
   >
-    <FaEnvelope size={22} />
+    <FaEnvelope size={28} />
   </a>
 
   <a
     href={socialLinks.twitter}
     target="_blank"
     rel="noopener noreferrer"
-    className="rounded-full bg-white/15 p-3 text-white transition-all hover:scale-110 hover:bg-white hover:text-[#9e1316]"
+    className="transition-transform hover:scale-110"
   >
-    <FaTwitter size={22} />
+    <FaTwitter size={28} />
   </a>
 </div>
         </div>
@@ -126,7 +122,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="paper-cut flex flex-col gap-6 rounded-[28px] bg-white p-7 text-[#1b1a1d] sm:p-9"
+          className="flex flex-col gap-6"
         >
           <input
             name="name"
@@ -134,7 +130,7 @@ export function Contact() {
             onChange={onChange}
             required
             placeholder="Full Name*"
-            className="border-0 border-b border-[#1b1a1d]/25 bg-transparent pb-2 text-sm outline-none placeholder:text-[#5e5659] focus:border-[#b91c1f]"
+            className="border-0 border-b border-black/30 bg-transparent pb-2 text-sm outline-none placeholder:text-black/50 focus:border-black"
           />
           <div className="grid gap-6 sm:grid-cols-2">
             <input
@@ -144,14 +140,14 @@ export function Contact() {
               onChange={onChange}
               required
               placeholder="Email*"
-              className="border-0 border-b border-[#1b1a1d]/25 bg-transparent pb-2 text-sm outline-none placeholder:text-[#5e5659] focus:border-[#b91c1f]"
+              className="border-0 border-b border-black/30 bg-transparent pb-2 text-sm outline-none placeholder:text-black/50 focus:border-black"
             />
             <input
               name="phone"
               value={form.phone}
               onChange={onChange}
               placeholder="Phone"
-              className="border-0 border-b border-[#1b1a1d]/25 bg-transparent pb-2 text-sm outline-none placeholder:text-[#5e5659] focus:border-[#b91c1f]"
+              className="border-0 border-b border-black/30 bg-transparent pb-2 text-sm outline-none placeholder:text-black/50 focus:border-black"
             />
           </div>
           <textarea
@@ -160,19 +156,19 @@ export function Contact() {
             onChange={onChange}
             rows={3}
             placeholder="Message"
-            className="resize-none border-0 border-b border-[#1b1a1d]/25 bg-transparent pb-2 text-sm outline-none placeholder:text-[#5e5659] focus:border-[#b91c1f]"
+            className="resize-none border-0 border-b border-black/30 bg-transparent pb-2 text-sm outline-none placeholder:text-black/50 focus:border-black"
           />
           <button
             type="submit"
-            className="mt-2 rounded-full bg-gradient-to-r from-[#8f1014] to-[#c82327] py-3.5 text-xs font-bold uppercase tracking-[0.3em] text-white shadow-md transition-all hover:shadow-[0_12px_28px_-6px_rgba(158,19,22,0.55)]"
+            className="mt-2 rounded-full border-2 border-black/80 py-3.5 text-xs font-bold uppercase tracking-[0.3em] text-black transition-colors hover:bg-black hover:text-white"
           >
             Send
           </button>
         </motion.form>
       </div>
 
-      <footer className="relative mx-auto mt-20 max-w-5xl border-t border-white/15 pt-8 text-center text-sm text-white/70">
-        © {new Date().getFullYear()} Chityala Sri Ram
+      <footer className="relative mx-auto mt-20 max-w-5xl border-t border-black/10 pt-8 text-center text-sm text-black/50">
+        {/* © {new Date().getFullYear()} Chityala Sri Ram · Built with React, Tailwind & Motion */}
       </footer>
     </section>
   );

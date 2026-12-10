@@ -5,7 +5,6 @@ import { TbApi, TbDeviceMobile } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 import type { IconType } from "react-icons";
 import { SectionTitle } from "./SectionTitle";
-import { PaperWaveBottom } from "./PaperWave";
 
 type Skill = { name: string; icon: IconType };
 type Group = { title: string; skills: Skill[] };
@@ -73,20 +72,20 @@ function SkillCard({ skill, delay }: { skill: Skill; delay: number }) {
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay }}
       whileHover={{ y: -6 }}
-      className="group flex items-center gap-3 rounded-2xl border border-[#9e1316]/12 bg-white px-4 py-3.5 shadow-[0_12px_28px_-14px_rgba(158,19,22,0.2)] transition-all hover:-translate-y-1.5 hover:border-[#b91c1f]/35 hover:shadow-[0_18px_36px_-12px_rgba(158,19,22,0.3)]"
+      className="group glass flex items-center gap-3 rounded-2xl px-4 py-3.5 transition-shadow hover:glow"
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#b91c1f]/10 text-xl text-[#9e1316] transition-colors group-hover:bg-[#b91c1f] group-hover:text-white">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-xl text-primary transition-colors group-hover:bg-primary/20">
         <Icon />
       </span>
-      <span className="text-sm font-semibold text-[#1b1a1d]">{skill.name}</span>
+      <span className="text-sm font-medium">{skill.name}</span>
     </motion.div>
   );
 }
 
 export function Skills() {
   return (
-    <section id="skills" className="relative bg-[#f7f6f7] px-4 pt-24 pb-32">
-      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-[#b91c1f]/8 blur-[150px]" />
+    <section id="skills" className="relative px-4 py-24">
+      <div className="pointer-events-none absolute left-1/2 top-1/3 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-secondary/15 blur-[150px]" />
       <div className="mx-auto max-w-6xl">
         <SectionTitle index="02 / Skills" outline="Skills" highlight="& Tools" />
 
@@ -109,7 +108,6 @@ export function Skills() {
           ))}
         </div>
       </div>
-      <PaperWaveBottom fill="#9e1316" accent="#d9383a" className="absolute inset-x-0 bottom-0" />
     </section>
   );
 }

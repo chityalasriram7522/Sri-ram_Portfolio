@@ -1,84 +1,93 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { CarvedRedBlob } from "./PaperWave";
+import chrome from "@/assets/deco-chrome.png";
+import heart from "@/assets/deco-heart.png";
+import flower from "@/assets/deco-flower-purple.png";
 
-const focusTags = ["JAVA", "PYTHON", "REACT.JS", "GEN AI", "AI AGENTS"];
-
-const highlights = [
-  { value: "5+", label: "Live Projects" },
-  { value: "8+", label: "Certifications" },
-  { value: "8.6", label: "B.Tech CGPA" },
-  { value: "6+", label: "AI Agents Built" },
-  { value: "Full", label: "Stack & RAG" },
-];
+const float = {
+  animate: { y: [0, -14, 0] },
+};
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-[#f5f5f7] px-4 py-20">
-      <div className="relative mx-auto max-w-5xl text-center">
-        <span className="inline-block border border-[#1b1a1d]/70 px-3 py-1 text-[10px] font-black uppercase tracking-[0.28em] text-[#1b1a1d]">
-          01 / About Me
+    <section id="about" className="relative overflow-hidden px-4 py-28">
+      {/* floating 3D decorations */}
+      <motion.img
+        src={chrome}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        width={512}
+        height={512}
+        variants={float}
+        animate="animate"
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute left-2 top-10 h-32 w-32 select-none sm:left-10 sm:h-28 sm:w-28"
+      />
+      <motion.img
+        src={heart}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        width={512}
+        height={512}
+        variants={float}
+        animate="animate"
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+        className="pointer-events-none absolute bottom-16 left-3 h-16 w-16 select-none sm:left-16 sm:h-24 sm:w-24"
+      />
+      <motion.img
+        src={flower}
+        alt=""
+        aria-hidden
+        loading="lazy"
+        width={512}
+        height={512}
+        variants={float}
+        animate="animate"
+        transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+        className="pointer-events-none absolute right-2 top-1/3 h-20 w-20 select-none sm:right-12 sm:h-32 sm:w-32"
+      />
+
+      <div className="relative mx-auto max-w-4xl text-center">
+        <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
+          01 / About
         </span>
-
-        {/* Sharp rectangular outlined tags matching reference */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-          {focusTags.map((tag) => (
-            <span
-              key={tag}
-              className="border border-[#1b1a1d]/30 bg-white px-4 py-1.5 text-xs font-semibold tracking-widest text-[#1b1a1d]"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Carved crimson organic blob cutout with stats */}
-        <CarvedRedBlob>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-5">
-            {highlights.map((item) => (
-              <div key={item.label} className="text-center">
-                <div className="font-black-display text-3xl text-white sm:text-4xl">
-                  {item.value}
-                </div>
-                <div className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-white/80">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </CarvedRedBlob>
-
-        {/* Two-part outlined split box matching reference */}
-        <div className="mx-auto mt-6 inline-grid grid-cols-2 border border-[#1b1a1d]/75 bg-white">
-          <a
-            href="#projects"
-            className="border-r border-[#1b1a1d]/75 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.22em] text-[#1b1a1d] transition-colors hover:bg-[#1b1a1d] hover:text-white"
-          >
-            View Projects
-          </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 text-xs font-bold uppercase tracking-[0.22em] text-[#9e1316] transition-colors hover:bg-[#9e1316] hover:text-white"
-          >
-            Contact Me
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
+        <motion.h2
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mx-auto mt-8 max-w-2xl text-sm font-medium leading-relaxed text-[#464144] sm:text-base"
+          className="mt-4 font-black-display uppercase leading-[0.85] tracking-tight chrome-text"
+          style={{ fontSize: "clamp(2.75rem, 12vw, 8rem)" }}
+        >
+          About Me
+        </motion.h2>
+
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="mx-auto mt-10 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-lg"
         >
           Aspiring Software Engineer passionate about building technology that solves real-world problems. I enjoy turning ideas into practical applications, from AI-powered multi-agent systems and intelligent assistants to full-stack web platforms. Experienced in working with Java, Python, React.js, SQL, Generative AI, RAG, and AI Agents. I believe in learning by building, experimenting with emerging technologies, and continuously improving my problem-solving skills. Always curious about how technology can create smarter and more meaningful solutions.
           <br />
           <br />
-          <span className="font-bold text-[#9e1316]">
-            I don&apos;t just learn technology; I enjoy building with it!
-          </span>
+          I don&apos;t just learn technology; I enjoy building with it!
         </motion.p>
+
+        <motion.a
+          href="#contact"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="gradient-pill mt-10 inline-flex items-center gap-2 rounded-full px-8 py-4 text-xs font-bold uppercase tracking-widest text-primary-foreground"
+        >
+          Contact Me
+          <ArrowRight className="h-4 w-4" />
+        </motion.a>
       </div>
     </section>
   );
