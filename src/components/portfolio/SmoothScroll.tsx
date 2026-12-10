@@ -1,21 +1,16 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { useTheme } from "./ThemeContext";
 
 export function SmoothScroll() {
-  const { isLight } = useTheme();
-
   useEffect(() => {
-    if (!isLight) return;
-
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.35,
     });
 
     let rafId = 0;
@@ -44,7 +39,7 @@ export function SmoothScroll() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [isLight]);
+  }, []);
 
   return null;
 }

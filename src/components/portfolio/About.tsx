@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
 import {
   motion,
-  AnimatePresence,
   useScroll,
+  useSpring,
   useTransform,
   useMotionValueEvent,
+  type MotionValue,
 } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import chrome from "@/assets/deco-chrome.png";
@@ -54,28 +55,131 @@ const kineticScenes: KineticScene[] = [
   },
 ];
 
+function ContinuousScene({
+  scene,
+  index,
+  total,
+  progress,
+}: {
+  scene: KineticScene;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+}) {
+  const step = 1 / total;
+  const start = index * step;
+  const peakIn = Math.min(1, start + step * 0.25);
+  const peakOut = Math.min(1, start + step * 0.75);
+  const end = Math.min(1, start + step);
+
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
+
+  const opacity = useTransform(
+    progress,
+    isFirst
+      ? [0, peakOut, end]
+      : isLast
+        ? [start, peakIn, 1]
+        : [start, peakIn, peakOut, end],
+    isFirst ? [1, 1, 0] : isLast ? [0, 1, 1] : [0, 1, 1, 0],
+  );
+
+  const y = useTransform(
+    progress,
+    isFirst
+      ? [0, peakOut, end]
+      : isLast
+        ? [start, peakIn, 1]
+        : [start, peakIn, peakOut, end],
+    isFirst ? [0, 0, -48] : isLast ? [56, 0, 0] : [56, 0, 0, -48],
+  );
+
+  const scale = useTransform(
+    progress,
+    isFirst
+      ? [0, peakOut, end]
+      : isLast
+        ? [start, peakIn, 1]
+        : [start, peakIn, peakOut, end],
+    isFirst ? [1, 1, 0.94] : isLast ? [0.92, 1, 1] : [0.92, 1, 1, 0.94],
+  );
+
+  const filter = useTransform(
+    progress,
+    isFirst
+      ? [0, peakOut, end]
+      : isLast
+        ? [start, peakIn, 1]
+        : [start, peakIn, peakOut, end],
+    isFirst
+      ? ["blur(0px)", "blur(0px)", "blur(10px)"]
+      : isLast
+        ? ["blur(10px)", "blur(0px)", "blur(0px)"]
+        : ["blur(10px)", "blur(0px)", "blur(0px)", "blur(10px)"],
+  );
+
+  return (
+    <motion.div
+      style={{ opacity, y, scale, filter }}
+      className="will-change-transform absolute inset-0 flex flex-col items-center justify-center px-2"
+    >
+      <h2
+        className="font-display font-black leading-[1.02] tracking-tight"
+        style={{ fontSize: "clamp(2.35rem, 6.8vw, 5.4rem)" }}
+      >
+        <span className="inline-block text-white">{scene.lead}</span>{" "}
+        <span className="text-gradient inline-block">{scene.accent}</span>
+      </h2>
+
+      <p className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-xl">
+        {scene.sub}
+      </p>
+
+      {scene.chips && (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          {scene.chips.map((chip) => (
+            <span
+              key={chip}
+              className="glass rounded-full border border-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white"
+            >
+              {chip}
+            </span>
+          ))}
+        </div>
+      )}
+    </motion.div>
+  );
+}
+
 export function About() {
   const { isLight } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
-  const [sceneIndex, setSceneIndex] = useState(0);
+  const [activeDot, setActiveDot] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 95,
+    damping: 26,
+    mass: 0.45,
+  });
+
+  useMotionValueEvent(smoothProgress, "change", (latest) => {
     const next = Math.min(
       kineticScenes.length - 1,
       Math.max(0, Math.floor(latest * kineticScenes.length)),
     );
-    setSceneIndex(next);
+    setActiveDot(next);
   });
 
-  const progressScaleX = useTransform(scrollYProgress, [0, 1], [0.06, 1]);
-  const decoChromeY = useTransform(scrollYProgress, [0, 1], [-30, 60]);
-  const decoHeartY = useTransform(scrollYProgress, [0, 1], [50, -65]);
-  const decoFlowerY = useTransform(scrollYProgress, [0, 1], [-25, 50]);
+  const progressScaleX = useTransform(smoothProgress, [0, 1], [0.05, 1]);
+  const decoChromeY = useTransform(smoothProgress, [0, 1], [-40, 70]);
+  const decoHeartY = useTransform(smoothProgress, [0, 1], [60, -75]);
+  const decoFlowerY = useTransform(smoothProgress, [0, 1], [-30, 60]);
 
   if (isLight) {
     return (
@@ -131,22 +235,19 @@ export function About() {
     );
   }
 
-  const scene = kineticScenes[sceneIndex];
-
   const jumpToScene = (idx: number) => {
-    setSceneIndex(idx);
     if (!sectionRef.current) return;
     const rect = sectionRef.current.getBoundingClientRect();
     const top = window.scrollY + rect.top;
     const scrollable = Math.max(1, sectionRef.current.offsetHeight - window.innerHeight);
-    const targetY = top + (idx / Math.max(1, kineticScenes.length - 1)) * scrollable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
+    const ratio = (idx + 0.5) / kineticScenes.length;
+    window.scrollTo({ top: top + ratio * scrollable, behavior: "smooth" });
   };
 
   return (
-    <section ref={sectionRef} id="about" className="relative md:h-[270vh]">
-      <div className="relative flex min-h-screen flex-col justify-center overflow-hidden px-4 py-24 md:sticky md:top-0 md:h-screen">
-        {/* Multi-speed scroll-parallax 3D decorations */}
+    <section ref={sectionRef} id="about" className="relative h-[300vh]">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-4 py-20">
+        {/* Multi-speed spring-smoothed parallax 3D decorations */}
         <motion.img
           src={chrome}
           alt=""
@@ -183,69 +284,21 @@ export function About() {
             01 / About Me
           </span>
 
-          {/* Kinetic Scroll-Triggered Text Stage */}
-          <div className="mt-8 flex min-h-[260px] flex-col items-center justify-center sm:min-h-[300px]">
-            <AnimatePresence mode="wait">
-              <motion.div
+          {/* Continuous Scroll-Choreographed Kinetic Stage */}
+          <div className="relative mt-6 h-[290px] w-full sm:h-[320px]">
+            {kineticScenes.map((scene, idx) => (
+              <ContinuousScene
                 key={scene.id}
-                initial={{ opacity: 0, y: 28, scale: 0.92, filter: "blur(12px)" }}
-                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -24, scale: 1.04, filter: "blur(10px)" }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="w-full"
-              >
-                <h2
-                  className="font-display font-black tracking-tight leading-[1.02]"
-                  style={{ fontSize: "clamp(2.35rem, 6.8vw, 5.4rem)" }}
-                >
-                  <motion.span
-                    initial={{ opacity: 0, x: -18 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.38, delay: 0.05 }}
-                    className="inline-block text-white"
-                  >
-                    {scene.lead}
-                  </motion.span>{" "}
-                  <motion.span
-                    initial={{ opacity: 0, scale: 0.88 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.42, delay: 0.14 }}
-                    className="text-gradient inline-block"
-                  >
-                    {scene.accent}
-                  </motion.span>
-                </h2>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  transition={{ duration: 0.45, delay: 0.2 }}
-                  className="mx-auto mt-6 max-w-2xl text-base font-medium leading-relaxed text-foreground/80 sm:text-xl"
-                >
-                  {scene.sub}
-                </motion.p>
-
-                {scene.chips && (
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-                    {scene.chips.map((chip, i) => (
-                      <motion.span
-                        key={chip}
-                        initial={{ opacity: 0, y: 12, scale: 0.9 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        transition={{ duration: 0.3, delay: 0.18 + i * 0.05 }}
-                        className="glass rounded-full border border-white/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white"
-                      >
-                        {chip}
-                      </motion.span>
-                    ))}
-                  </div>
-                )}
-              </motion.div>
-            </AnimatePresence>
+                scene={scene}
+                index={idx}
+                total={kineticScenes.length}
+                progress={smoothProgress}
+              />
+            ))}
           </div>
 
-          {/* Scene dots + progress bar */}
-          <div className="mx-auto mt-8 flex max-w-sm flex-col items-center gap-3">
+          {/* Interactive scene dots + spring progress bar */}
+          <div className="mx-auto mt-6 flex max-w-sm flex-col items-center gap-3">
             <div className="flex items-center gap-2">
               {kineticScenes.map((s, idx) => (
                 <button
@@ -254,7 +307,7 @@ export function About() {
                   onClick={() => jumpToScene(idx)}
                   aria-label={`About scene ${idx + 1}`}
                   className={`h-2 rounded-full transition-all ${
-                    sceneIndex === idx
+                    activeDot === idx
                       ? "w-8 bg-primary"
                       : "w-2 bg-white/25 hover:bg-white/50"
                   }`}
