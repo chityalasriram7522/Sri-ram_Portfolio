@@ -69,7 +69,7 @@ export function Education() {
         <SectionTitle index="04 / Education" outline="Education" highlight="& Certs" />
 
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-12">
+        <div className="mt-12 grid gap-16 lg:grid-cols-12 lg:gap-20">
           {/* Timeline */}
           <div className="lg:col-span-4">
             <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
@@ -102,8 +102,8 @@ export function Education() {
           </div>
 
           {/* Certifications */}
-          <div className="lg:col-span-8">
-            <h2 className="mb-8 font-display text-3xl font-semibold sm:text-4xl">
+          <div className="lg:col-span-8 lg:pl-8">
+            <h2 className="mb-8 font-black-display text-3xl uppercase tracking-wide text-gradient sm:text-4xl">
               Certifications
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
