@@ -149,6 +149,18 @@ html.comic-light {
   }
 }
 
+@keyframes auroraSweep {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
@@ -172,6 +184,27 @@ html.comic-light {
     background-clip: text;
     color: transparent;
     text-shadow: 0 2px 30px rgba(255, 255, 255, 0.15);
+  }
+  /* Apple-style iridescent chromatic light-sweep typography */
+  .aurora-hero-text {
+    background: linear-gradient(
+      115deg,
+      #e2e8f0 0%,
+      #60a5fa 18%,
+      #c084fc 34%,
+      #f472b6 50%,
+      #fb923c 66%,
+      #38bdf8 82%,
+      #e2e8f0 100%
+    );
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: auroraSweep 7s ease-in-out infinite;
+    filter:
+      drop-shadow(0 0 22px rgba(244, 114, 182, 0.35))
+      drop-shadow(0 0 42px rgba(56, 189, 248, 0.28));
   }
   /* Vintage ink display text on newsprint cream (Light Comic UI) */
   html.comic-light .chrome-text {
