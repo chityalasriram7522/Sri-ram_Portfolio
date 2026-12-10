@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowRight, Download } from "lucide-react";
 import portrait from "@/assets/ChatGPT Image Jun 20, 2026, 09_29_50 PM-Photoroom.png";
-import resume from "@/assets/SRIRAMRESUME.pdf";
+import resume from "@/assets/SRIRAM_RESUME_AI.pdf";
 
 export function Hero() {
   return (
@@ -83,7 +83,7 @@ style={{
   </a>
   <a
     href={resume}
-    download
+    download="SRIRAM_RESUME_AI.pdf"
     className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:bg-white/10"
   >
     <Download className="h-4 w-4" />
