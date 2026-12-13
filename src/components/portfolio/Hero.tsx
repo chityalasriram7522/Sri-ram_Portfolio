@@ -151,7 +151,7 @@ function DarkHero() {
     ["blur(0px)", "blur(14px)"],
   );
 
-  const headlineWords = ["Hi,", "I'm", "Sri", "Ram"];
+  const animatedWords = ["I'm", "Sri", "Ram"];
 
   return (
     <section
@@ -162,32 +162,37 @@ function DarkHero() {
       <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-primary/15 blur-[160px]" />
 
       <div className="relative mx-auto w-full max-w-7xl">
-        <motion.h1
+        <h1
           aria-label="Hi, I'm Sri Ram"
-          style={{
-            opacity: darkHeadlineOpacity,
-            y: darkHeadlineY,
-            filter: darkHeadlineFilter,
-            fontSize: "clamp(1.65rem, 8.6vw, 10.5rem)",
-          }}
+          style={{ fontSize: "clamp(1.65rem, 8.6vw, 10.5rem)" }}
           className="relative z-0 flex items-center justify-center gap-x-[0.22em] whitespace-nowrap text-center font-black-display uppercase leading-[0.88] tracking-tight"
         >
-          {headlineWords.map((word, idx) => (
-            <motion.span
-              key={word}
-              initial={{ opacity: 0, y: 18, scale: 1.12, filter: "blur(24px)" }}
-              animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              transition={{
-                duration: 0.95,
-                delay: idx * 0.14,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="aurora-hero-text will-change-transform inline-block"
-            >
-              {word}
-            </motion.span>
-          ))}
-        </motion.h1>
+          <span className="chrome-text inline-block">Hi,</span>
+          <motion.span
+            style={{
+              opacity: darkHeadlineOpacity,
+              y: darkHeadlineY,
+              filter: darkHeadlineFilter,
+            }}
+            className="inline-flex items-center gap-x-[0.22em]"
+          >
+            {animatedWords.map((word, idx) => (
+              <motion.span
+                key={word}
+                initial={{ opacity: 0, y: 18, scale: 1.12, filter: "blur(24px)" }}
+                animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+                transition={{
+                  duration: 0.95,
+                  delay: idx * 0.14,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="aurora-hero-text will-change-transform inline-block"
+              >
+                {word}
+              </motion.span>
+            ))}
+          </motion.span>
+        </h1>
 
         <div className="relative -mt-4 flex flex-col items-center sm:-mt-10">
           <motion.div
